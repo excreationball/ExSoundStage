@@ -3505,10 +3505,15 @@
       const rect = canvas.parentElement.getBoundingClientRect();
       if (rect.width === 0) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.floor(rect.width * dpr);
-      canvas.height = rect.height * dpr;
+      const nextW = Math.floor(rect.width * dpr);
+      const nextH = Math.floor(rect.height * dpr);
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
       const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
 
       const w = rect.width;
       const h = rect.height;
@@ -3935,12 +3940,9 @@
           const px0 = Math.min(w - pw - 2, Math.max(2, mx - pw / 2));
           const py0 = isT2 ? (h / 2 + 5) : 5;
           ctx.fillStyle = col;
-          ctx.shadowColor = col;
-          ctx.shadowBlur = 8;
           ctx.beginPath();
           ctx.roundRect ? ctx.roundRect(px0, py0, pw, ph, 9) : ctx.rect(px0, py0, pw, ph);
           ctx.fill();
-          ctx.shadowBlur = 0;
           ctx.fillStyle = fgCol;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -3949,10 +3951,8 @@
         });
       }
 
-      // Crisp vertical white playhead with subtle glow
+      // Crisp vertical white playhead (no shadowBlur for smooth 60fps)
       ctx.save();
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
-      ctx.shadowBlur = 8;
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -3970,11 +3970,16 @@
       if (!ov) return;
       const rect = ov.parentElement.getBoundingClientRect();
       if (rect.width === 0) return;
-      const dpr = window.devicePixelRatio || 1;
-      ov.width = rect.width * dpr;
-      ov.height = rect.height * dpr;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const nextOvW = Math.floor(rect.width * dpr);
+      const nextOvH = Math.floor(rect.height * dpr);
+      if (ov.width !== nextOvW || ov.height !== nextOvH) {
+        ov.width = nextOvW;
+        ov.height = nextOvH;
+      }
       const ctx = ov.getContext('2d');
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
 
       const w = rect.width;
       const h = rect.height;
@@ -4026,18 +4031,13 @@
         }
         const bh = Math.max(3, amp * (showT2 ? h * 0.38 : h * 0.72));
         const by = showT2 ? ((h * 0.5 - bh) / 2) : ((h - bh) / 2);
-        const _acc = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#39ff14').trim();
         if (bp <= pct) {
-          ctx.shadowBlur = 0;
           ctx.fillStyle = 'rgba(226, 232, 240, 0.80)';
         } else {
-          ctx.shadowColor = _acc;
-          ctx.shadowBlur = 6;
-          ctx.fillStyle = _acc;
+          ctx.fillStyle = getCachedAccent();
         }
         ctx.fillRect(bp * w, by, bw, bh);
       }
-      ctx.shadowBlur = 0;
       if (!showT2 && pct > 0) {
         ctx.fillStyle = 'rgba(226, 232, 240, 0.10)';
         ctx.fillRect(0, 0, pct * w, h);
@@ -4238,6 +4238,68 @@
       btn.addEventListener('pointercancel', finish);
     }
 
+
+    function updateActiveDataMarkerStyles(cur) {
+      const mBar = document.getElementById('data-markers-bar');
+      if (!mBar || !mBar.children.length) return;
+      const btns = mBar.children;
+      let activeIdx = -1;
+      for (let i = 0; i < btns.length; i++) {
+        const t = parseFloat(btns[i].dataset.mTime);
+        if (!isNaN(t) && cur >= t - 0.15) activeIdx = i;
+      }
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        const shouldActive = (i === activeIdx);
+        const wasActive = (b.dataset.mActive === '1');
+        if (shouldActive === wasActive) continue;
+        b.dataset.mActive = shouldActive ? '1' : '0';
+        if (shouldActive) {
+          b.className = 'px-2.5 py-1 rounded-lg bg-accent text-[11px] font-extrabold shrink-0 transition';
+          b.style.boxShadow = '0 0 0 1px var(--accent), 0 0 8px var(--accent)';
+        } else {
+          b.className = 'px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/30 text-slate-200 text-[11px] font-semibold shrink-0 transition';
+          b.style.boxShadow = 'none';
+        }
+      }
+    }
+
+    function updateActiveMtMarkerStyles(cur) {
+      const bar = document.getElementById('mt-markers-bar');
+      if (!bar || !bar.children.length) return;
+      const btns = bar.children;
+      let activeIdx = -1;
+      for (let i = 0; i < btns.length; i++) {
+        const t = parseFloat(btns[i].dataset.mTime);
+        if (!isNaN(t) && cur >= t - 0.15) activeIdx = i;
+      }
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        if (!b.dataset || b.dataset.mTime === undefined) continue;
+        const shouldActive = (i === activeIdx);
+        const wasActive = (b.dataset.mActive === '1');
+        if (shouldActive === wasActive) continue;
+        b.dataset.mActive = shouldActive ? '1' : '0';
+        const baseCol = b.dataset.baseCol || '#facc15';
+        const baseBg = b.dataset.baseBg || '#14201a';
+        const baseTxt = b.dataset.baseTxt || '#e2e8f0';
+        const baseBdr = b.dataset.baseBdr || baseCol;
+        if (shouldActive) {
+          b.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap shrink-0 transition';
+          b.style.backgroundColor = baseCol;
+          b.style.border = '2px solid #ffffff';
+          b.style.color = '#05080d';
+          b.style.boxShadow = `0 0 6px ${baseCol}`;
+        } else {
+          b.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition';
+          b.style.backgroundColor = baseBg;
+          b.style.border = `1px solid ${baseBdr}`;
+          b.style.color = baseTxt;
+          b.style.boxShadow = 'none';
+        }
+      }
+    }
+
     function renderDataMarkersBar() {
       const mBar = document.getElementById('data-markers-bar');
       const song = getActiveDataSong();
@@ -4249,11 +4311,13 @@
       const addPill = (label, time, isActive, markerObj = null) => {
         const b = document.createElement('button');
         b.type = 'button';
+        b.dataset.mTime = String(time);
+        b.dataset.mActive = isActive ? '1' : '0';
         b.className = isActive
           ? 'px-2.5 py-1 rounded-lg bg-accent text-[11px] font-extrabold shrink-0 transition'
           : 'px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/30 text-slate-200 text-[11px] font-semibold shrink-0 transition';
         if (isActive) {
-          b.style.boxShadow = '0 0 0 1px var(--accent), 0 0 12px var(--accent), 0 0 22px var(--accent-soft)';
+          b.style.boxShadow = '0 0 0 1px var(--accent), 0 0 8px var(--accent)';
         }
         b.textContent = label;
         b.title = `${label} (${formatMMSS(time)}) · กดค้างลากซ้าย/ขวาเพื่อขยับ (0.001s/px)`;
@@ -4441,10 +4505,11 @@
           const ctx = canvas.getContext('2d');
           const w = canvas.width, h = canvas.height;
           ctx.clearRect(0, 0, w, h);
-          const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#facc15';
+          const accent = getCachedAccent() || '#facc15';
 
           if (rtaAnalyser && audioCtx && audioCtx.state === 'running') {
-            const data = new Uint8Array(rtaAnalyser.frequencyBinCount);
+            if (!window._rtaDataBuf || window._rtaDataBuf.length !== rtaAnalyser.frequencyBinCount) window._rtaDataBuf = new Uint8Array(rtaAnalyser.frequencyBinCount);
+            const data = window._rtaDataBuf;
             rtaAnalyser.getByteFrequencyData(data);
             const bars = Math.min(data.length, 48);
             const bw = w / bars;
@@ -4473,8 +4538,7 @@
             drawWaveform('mt');
             if (Math.floor(cur * 2) !== window._lastMtPinTick) {
               window._lastMtPinTick = Math.floor(cur * 2);
-              if (typeof renderMtOverviewPins === 'function') renderMtOverviewPins();
-              if (typeof renderMtMarkersBar === 'function') renderMtMarkersBar();
+              updateActiveMtMarkerStyles(cur);
             }
           }
           tickExtraClipsScheduler();
@@ -4484,8 +4548,7 @@
         }
         if (Math.floor(cur * 2) !== window._lastPinTick) {
           window._lastPinTick = Math.floor(cur * 2);
-          renderOverviewPins();
-          renderDataMarkersBar();
+          updateActiveDataMarkerStyles(cur);
         }
         if (dataLoopSection && lockedLoopEnd > lockedLoopStart + 0.3 && cur >= lockedLoopEnd - 0.05) {
           playData(lockedLoopStart);
@@ -4514,9 +4577,17 @@
     }
 
     // ==================== RENDER FUNCTIONS ====================
+    function getCachedAccent() {
+      if (!window._cachedAccent) {
+        window._cachedAccent = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#39ff14').trim();
+      }
+      return window._cachedAccent;
+    }
+
     function applyTheme(theme) {
       state.theme = theme;
       document.documentElement.setAttribute('data-theme', theme);
+      window._cachedAccent = null;
       document.querySelectorAll('.theme-btn').forEach(btn => {
         btn.classList.toggle('ring-accent', btn.dataset.themePick === theme);
       });
@@ -5941,6 +6012,12 @@
         const baseBg = m.clipBg || (isT2 ? '#0e2438' : '#14201a');
         const baseTxt = m.clipText || (isT2 ? '#bae6fd' : '#e2e8f0');
         const baseBdr = m.clipBorder || baseCol;
+        b.dataset.mTime = String(m.time || 0);
+        b.dataset.mActive = active ? '1' : '0';
+        b.dataset.baseCol = baseCol;
+        b.dataset.baseBg = baseBg;
+        b.dataset.baseTxt = baseTxt;
+        b.dataset.baseBdr = baseBdr;
         if (active) {
           b.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap shrink-0 transition';
           b.style.backgroundColor = baseCol;
@@ -5952,6 +6029,7 @@
           b.style.backgroundColor = baseBg;
           b.style.border = `1px solid ${baseBdr}`;
           b.style.color = baseTxt;
+          b.style.boxShadow = 'none';
         }
         b.textContent = m.label || 'มาร์ก';
         b.title = `${m.label || 'มาร์ก'}${m.fromSong ? ' · ' + m.fromSong : ''} (${formatMMSS(m.time || 0)}) · กดค้างลากซ้าย/ขวาเพื่อขยับ (0.001s/px)`;
@@ -7786,18 +7864,13 @@
         }
         const bh = Math.max(2, amp * (h * 0.85));
         const pxT = pct * dur;
-        const _acc2 = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#39ff14').trim();
         if (pxT <= cur) {
-          ctx.shadowBlur = 0;
           ctx.fillStyle = 'rgba(226, 232, 240, 0.80)';
         } else {
-          ctx.shadowColor = _acc2;
-          ctx.shadowBlur = 6;
-          ctx.fillStyle = _acc2;
+          ctx.fillStyle = getCachedAccent();
         }
         ctx.fillRect(x, (h - bh) / 2, 1.8, bh);
       }
-      ctx.shadowBlur = 0;
       if (dur > 0 && cur > 0) {
         const _pW = Math.min(1, Math.max(0, cur / dur)) * w;
         ctx.fillStyle = 'rgba(226, 232, 240, 0.10)';
