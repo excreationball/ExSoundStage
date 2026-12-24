@@ -232,113 +232,63 @@
 
   <!-- Top Stage Header -->
   <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-subtle">
-    <!-- Topmost Always-Visible Pro LED VU Meter Strip with 5s Peak Hold & Separate L/R Volume -->
+    <!-- Ultra-Compact Single-Row L VU | Showtime | R VU -->
     <div class="bg-[#080a0e] border-b border-subtle">
-      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-4" aria-label="แท็บ VU และ Gain แยก L / R">
-        <!-- Channel L -->
-        <div class="flex flex-col gap-1">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-sky-400 w-3.5 shrink-0">L</span>
-            <div class="flex-1 flex flex-col gap-0.5">
-              <div id="vu-segs-l" class="grid gap-[2px] h-4 bg-[#111318] p-[2px] rounded border border-white/10 relative" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
-              <div class="flex justify-between text-[8px] font-bold text-slate-500 px-0.5 leading-none select-none">
-                <span>-24</span><span>-12</span><span>-6</span><span class="text-yellow-400/70">0</span><span class="text-red-400/80">+3</span>
-              </div>
-            </div>
-            <span id="meter-val-l" class="text-[11px] font-extrabold tabular-nums text-slate-200 w-8 text-right shrink-0">0%</span>
-            <span id="meter-pk-txt-l" class="text-[10px] font-bold tabular-nums text-sky-300/90 w-11 text-right shrink-0">PK 0%</span>
-          </div>
-          <div class="flex items-center gap-2 pl-5">
-            <span class="text-[10px] font-bold text-slate-400 shrink-0">GAIN L</span>
-            <input type="range" id="out-vol-l" min="0" max="300" value="100" class="flex-1 h-1.5" aria-label="Gain L" />
-            <span id="out-vol-l-val" class="text-[10px] font-bold tabular-nums text-sky-300 w-14 text-right shrink-0">0.0 dB</span>
-          </div>
+      <div class="max-w-7xl mx-auto px-2 sm:px-4 py-1.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3" aria-label="สัญญาณ VU ซ้ายขวาและโชว์ไทม์">
+        <!-- Channel L VU only -->
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-[10px] font-extrabold text-sky-400 shrink-0">L</span>
+          <div id="vu-segs-l" class="flex-1 grid gap-[1.5px] h-3 bg-[#111318] p-[1.5px] rounded border border-white/10" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
+          <span id="meter-val-l" class="hidden" aria-hidden="true">0%</span>
+          <span id="meter-pk-txt-l" class="hidden" aria-hidden="true">PK 0%</span>
         </div>
-        <!-- Center Clock / Show Time right between L & R VU Meters -->
-        <div class="flex items-center justify-center order-first sm:order-none">
-          <button id="btn-clock-toggle" title="แตะ: สลับเวลาจริง/โชว์ไทม์ · กดค้าง 0.5 วินาที: เริ่ม/หยุดโชว์ไทม์" class="px-3.5 py-1.5 rounded-xl bg-elevated border border-white/15 hover:border-white/30 text-xs sm:text-sm font-extrabold tabular-nums tracking-wider shadow transition flex items-center gap-1.5 whitespace-nowrap select-none">
-            <span id="clock-mode-label" class="text-[10px] text-slate-400 font-bold uppercase">เวลา</span>
-            <span id="header-clock">--:--</span>
-          </button>
-        </div>
-        <!-- Channel R -->
-        <div class="flex flex-col gap-1">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-amber-400 w-3.5 shrink-0">R</span>
-            <div class="flex-1 flex flex-col gap-0.5">
-              <div id="vu-segs-r" class="grid gap-[2px] h-4 bg-[#111318] p-[2px] rounded border border-white/10 relative" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
-              <div class="flex justify-between text-[8px] font-bold text-slate-500 px-0.5 leading-none select-none">
-                <span>-24</span><span>-12</span><span>-6</span><span class="text-yellow-400/70">0</span><span class="text-red-400/80">+3</span>
-              </div>
-            </div>
-            <span id="meter-val-r" class="text-[11px] font-extrabold tabular-nums text-slate-200 w-8 text-right shrink-0">0%</span>
-            <span id="meter-pk-txt-r" class="text-[10px] font-bold tabular-nums text-amber-300/90 w-11 text-right shrink-0">PK 0%</span>
-          </div>
-          <div class="flex items-center gap-2 pl-5">
-            <span class="text-[10px] font-bold text-slate-400 shrink-0">GAIN R</span>
-            <input type="range" id="out-vol-r" min="0" max="300" value="100" class="flex-1 h-1.5" aria-label="Gain R" />
-            <span id="out-vol-r-val" class="text-[10px] font-bold tabular-nums text-amber-300 w-14 text-right shrink-0">0.0 dB</span>
-          </div>
+        <!-- Center Clock / Show Time -->
+        <button id="btn-clock-toggle" title="แตะ: สลับเวลาจริง/โชว์ไทม์ · กดค้าง 0.5 วินาที: เริ่ม/หยุดโชว์ไทม์" class="px-2.5 py-1 rounded-lg bg-elevated border border-white/15 hover:border-white/30 text-[11px] sm:text-xs font-extrabold tabular-nums tracking-wider shadow transition flex items-center gap-1 whitespace-nowrap select-none shrink-0">
+          <span id="clock-mode-label" class="text-[9px] text-slate-400 font-bold uppercase">เวลา</span>
+          <span id="header-clock">--:--</span>
+        </button>
+        <!-- Channel R VU only -->
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div id="vu-segs-r" class="flex-1 grid gap-[1.5px] h-3 bg-[#111318] p-[1.5px] rounded border border-white/10" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
+          <span class="text-[10px] font-extrabold text-amber-400 shrink-0">R</span>
+          <span id="meter-val-r" class="hidden" aria-hidden="true">0%</span>
+          <span id="meter-pk-txt-r" class="hidden" aria-hidden="true">PK 0%</span>
         </div>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 min-h-14 py-1.5 flex flex-wrap sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2">
-      <!-- Brand -->
-      <div class="flex items-center gap-2 shrink-0 justify-self-start">
-        <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center font-extrabold text-xs tracking-tighter shadow-sm" aria-hidden="true">ES</div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-1.5">
-            <span class="font-bold text-sm sm:text-base tracking-tight">ExSoundStage</span>
-            <span class="hidden lg:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent-soft uppercase">Stage v4.0</span>
-          </div>
-          <p class="hidden xl:block text-[11px] text-slate-400">เมโทรนอมและดาต้าสำหรับเวที</p>
-        </div>
-      </div>
 
-      <!-- Centered Stage Mode Tabs with Big Play (left) and Big Stop (right) -->
-      <div class="order-3 sm:order-none w-full sm:w-auto justify-self-center flex items-center justify-center gap-2 sm:gap-3">
-        <button type="button" id="btn-nav-play" title="เล่นหน้าปัจจุบัน" class="h-11 px-4 sm:px-5 min-w-[76px] sm:min-w-[96px] rounded-xl bg-accent hover:brightness-110 text-sm sm:text-base font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition shadow-lg whitespace-nowrap shrink-0">
-          <span id="nav-play-icon">▶</span><span id="nav-play-label">เล่น</span>
+    <!-- Compact Transport + Tabs + Settings (no ES brand / no Mixer / no Reset Audio here) -->
+    <div class="max-w-7xl mx-auto px-2 sm:px-4 py-1.5 flex items-center justify-between gap-1.5 sm:gap-2">
+      <button type="button" id="btn-nav-play" title="เล่นหน้าปัจจุบัน" class="h-9 sm:h-10 px-2.5 sm:px-4 rounded-xl bg-accent hover:brightness-110 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition shadow whitespace-nowrap shrink-0">
+        <span id="nav-play-icon">▶</span><span id="nav-play-label" class="hidden sm:inline">เล่น</span>
+      </button>
+      <nav class="flex-1 flex items-center justify-center bg-elevated p-0.5 sm:p-1 rounded-xl border border-subtle gap-0.5 min-w-0 overflow-x-auto no-scrollbar" aria-label="โหมดหลัก">
+        <button data-tab="metronome" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-accent whitespace-nowrap">
+          ♩ <span class="hidden sm:inline">เมโทรนอม</span>
         </button>
-        <nav class="flex items-center justify-center bg-elevated p-1 rounded-xl border border-subtle gap-0.5 shrink-0" aria-label="โหมดหลัก">
-          <button data-tab="metronome" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-accent whitespace-nowrap">
-            ♩ <span class="hidden xs:inline">เมโทรนอม</span>
-          </button>
-          <button data-tab="loop" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
-            ▦ <span>Loop</span>
-          </button>
-          <button data-tab="data" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
-            🎵 <span class="hidden xs:inline">ดาต้า</span>
-          </button>
-          <button data-tab="multitrack" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
-            ▤ <span class="hidden xs:inline">MultiTrack</span>
-          </button>
-        </nav>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="btn-nav-pause" title="พักการเล่น (จำตำแหน่งเดิม)" class="h-11 px-3.5 sm:px-4 rounded-xl bg-[#00d4ff] hover:bg-[#38e0ff] text-[#041824] text-sm sm:text-base font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition shadow-[0_0_12px_rgba(0,212,255,0.4)] whitespace-nowrap shrink-0">
-            <span>❚❚</span><span class="hidden sm:inline">พัก</span>
-          </button>
-          <button type="button" id="btn-nav-stop" title="หยุดหน้าปัจจุบัน" class="h-11 px-3.5 sm:px-4 rounded-xl bg-[#ff3b3b] hover:bg-[#ff5252] border border-red-300/70 text-white text-sm sm:text-base font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition shadow-[0_0_12px_rgba(255,59,59,0.4)] whitespace-nowrap shrink-0">
-            <span>■</span><span class="hidden sm:inline">หยุด</span>
-          </button>
-          <button type="button" id="btn-nav-fade" class="hidden" aria-hidden="true" tabindex="-1"></button>
-        </div>
-      </div>
-
-      <!-- Right Tools -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-self-end">
-        <button id="btn-reset-audio" title="รีเซ็ตระบบเสียง" class="p-2 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-slate-200 transition text-sm leading-none" aria-label="รีเซ็ตระบบเสียง">
-          ↻
+        <button data-tab="loop" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+          ▦ <span>Loop</span>
         </button>
-        <button id="btn-open-mixer" title="มิกเซอร์" class="p-2 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-slate-200 transition text-sm leading-none" aria-label="เปิดมิกเซอร์">
-          🎚
+        <button data-tab="data" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+          🎵 <span class="hidden sm:inline">ดาต้า</span>
         </button>
-        <button id="btn-open-settings" title="ตั้งค่า" class="p-2 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-slate-200 transition text-sm leading-none" aria-label="เปิดตั้งค่า">
+        <button data-tab="multitrack" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+          ▤ <span class="hidden sm:inline">Multi</span>
+        </button>
+      </nav>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="btn-nav-pause" title="พักการเล่น (จำตำแหน่งเดิม)" class="h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl bg-[#00d4ff] hover:bg-[#38e0ff] text-[#041824] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition whitespace-nowrap shrink-0">
+          <span>❚❚</span><span class="hidden md:inline">พัก</span>
+        </button>
+        <button type="button" id="btn-nav-stop" title="หยุดหน้าปัจจุบัน" class="h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl bg-[#ff3b3b] hover:bg-[#ff5252] border border-red-300/70 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition whitespace-nowrap shrink-0">
+          <span>■</span><span class="hidden md:inline">หยุด</span>
+        </button>
+        <button type="button" id="btn-nav-fade" class="hidden" aria-hidden="true" tabindex="-1"></button>
+        <button id="btn-open-settings" title="ตั้งค่า" class="h-9 sm:h-10 w-9 sm:w-10 rounded-xl bg-elevated border border-subtle hover:border-white/25 text-slate-200 transition text-sm flex items-center justify-center shrink-0" aria-label="เปิดตั้งค่า">
           ⚙
         </button>
       </div>
     </div>
-
   </header>
 
   <!-- Main Stage Content -->
@@ -594,14 +544,14 @@
 
         <!-- Full-Song Overview Seekbar with Clickable Marker Balloons -->
         <div class="px-3 pt-1.5 pb-1.5 bg-[#0b0e14] border-b border-white/10 flex flex-col gap-1">
-          <div id="data-overview-pins" class="relative h-7 w-full overflow-visible" aria-label="บอลลูนจุดมาร์ก"></div>
+          <div id="data-overview-pins" class="hidden" aria-hidden="true"></div>
           <div id="data-overview-bar" class="relative h-6 w-full bg-[#101622] rounded-lg border border-white/25 overflow-hidden cursor-pointer select-none" title="แตะหรือลากเพื่อข้ามไปช่วงใดก็ได้ของเพลง">
             <canvas id="data-overview-canvas" class="w-full h-full block"></canvas>
           </div>
         </div>
 
         <!-- Dual-Lane Scrolling Waveform Canvas (with D1 Title, Status & Time inside) -->
-        <div class="relative h-36 sm:h-44 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none" id="waveform-wrapper" style="touch-action:none; border-bottom: 2px solid var(--accent);">
+        <div class="relative h-24 sm:h-28 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none" id="waveform-wrapper" style="touch-action:none; border-bottom: 2px solid var(--accent);">
           <canvas id="waveform-canvas" class="w-full h-full block"></canvas>
           <!-- Overlay: D1 Status + Song Title + Meta + Time -->
           <div id="d1-overlay-wrap" class="pointer-events-none absolute top-2 left-2.5 right-16 z-10 flex items-center gap-2 flex-wrap">
@@ -626,7 +576,7 @@
       <!-- Independent Data Deck 2 (Flipped vertically so R of D1 faces R of D2!) -->
       <div id="data-t2-card" class="relative bg-[#0b1320] border border-sky-400/35 border-t-0 rounded-b-2xl overflow-hidden flex flex-col shadow-xl -mt-2.5 transition-shadow duration-200">
         <!-- Full-Size Dual-Lane L/R Rainbow Waveform View (with D2 Title, Status & Time inside) -->
-        <div id="data-t2-timeline" class="relative h-36 sm:h-44 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none touch-none" title="แตะหรือลากเพื่อเลื่อนเวลา Deck 2 (ทำงานแยกอิสระจาก Deck 1)">
+        <div id="data-t2-timeline" class="relative h-24 sm:h-28 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none touch-none" title="แตะหรือลากเพื่อเลื่อนเวลา Deck 2 (ทำงานแยกอิสระจาก Deck 1)">
           <canvas id="data-t2-waveform-canvas" class="w-full h-full block"></canvas>
           <!-- Overlay: D2 Status + Song Title + Meta + Time -->
           <div id="d2-overlay-wrap" class="pointer-events-none absolute bottom-2 left-2.5 right-16 z-10 flex items-center gap-2 flex-wrap">
@@ -650,7 +600,7 @@
           <div id="d2-overview-bar" class="relative h-6 w-full bg-[#101622] rounded-lg border border-white/25 overflow-hidden cursor-pointer select-none" title="แตะหรือลากเพื่อข้ามไปช่วงใดก็ได้ของเพลง Deck 2">
             <canvas id="d2-overview-canvas" class="w-full h-full block"></canvas>
           </div>
-          <div id="d2-overview-pins" class="relative h-7 w-full overflow-visible" aria-label="บอลลูนจุดมาร์ก Deck 2"></div>
+          <div id="d2-overview-pins" class="hidden" aria-hidden="true"></div>
         </div>
 
         <!-- Control Strip: Loop, Markers (left) | Speed, Gain, Add Mark, Zoom, Edit ☰ (right) -->
@@ -708,12 +658,23 @@
         </div>
       </div>
 
-      <!-- Data Playlist -->
-      <div class="bg-surface border border-subtle rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider">รายการเพลงดาต้า</h3>
-            <span class="text-[11px] text-slate-400">รองรับ MP3 / WAV / M4A (สเตอริโอแยก L/R)</span>
+      <!-- Compact Data Playlist Button -->
+      <button type="button" id="btn-open-data-playlist" class="w-full h-11 rounded-2xl bg-surface border border-subtle hover:border-white/30 px-4 flex items-center justify-between active:scale-[0.99] transition shadow">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🎵</span>
+          <span class="text-sm font-extrabold text-slate-100">รายการเพลง</span>
+          <span id="data-playlist-count" class="px-2 py-0.5 rounded-full bg-elevated border border-white/10 text-[11px] font-bold text-slate-300 tabular-nums">0</span>
+        </div>
+        <span class="text-xs font-bold text-slate-400">เปิดดู ▴</span>
+      </button>
+
+      <!-- Data Playlist Modal / Bottom-Sheet Drawer -->
+      <div id="modal-data-playlist" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-surface border border-subtle rounded-t-2xl sm:rounded-2xl w-full max-w-3xl max-h-[82dvh] p-3 sm:p-4 flex flex-col gap-3 shadow-2xl overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-subtle">
+          <div class="flex items-center gap-2">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-100 uppercase tracking-wider">🎵 รายการเพลงดาต้า</h3>
+            <button type="button" id="btn-close-data-playlist" class="sm:hidden px-2.5 py-1 rounded-lg bg-elevated border border-white/15 text-xs font-bold text-slate-300" aria-label="ปิดรายการเพลง">✕ ปิด</button>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" id="btn-data-song-settings" class="h-10 px-3.5 rounded-xl bg-elevated border border-yellow-400/45 hover:border-yellow-300 text-yellow-300 text-xs font-bold transition flex items-center gap-1.5 shadow" title="ตั้งค่าเพลงที่เลือกใน Deck 1">
@@ -724,6 +685,7 @@
               <span>เพิ่มดาต้า</span>
               <input type="file" id="data-file-input" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.aif,.aiff,.caf,.wma,.opus,.webm,.mp4,audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/aiff" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" multiple />
             </label>
+            <button type="button" id="btn-close-data-playlist-desk" class="hidden sm:flex h-10 w-10 rounded-xl bg-elevated border border-subtle hover:border-white/30 text-slate-300 hover:text-white items-center justify-center text-base font-bold" aria-label="ปิดรายการเพลง">✕</button>
           </div>
         </div>
 
@@ -776,6 +738,7 @@
         </div>
 
         <div id="data-playlist" class="flex flex-col gap-1.5"></div>
+      </div>
       </div>
     </section>
 
@@ -831,7 +794,7 @@
 
         <!-- Overview Seekbar with Glowing Marker Balloons -->
         <div class="px-3 pt-1.5 pb-2 bg-[#071310] border-b border-emerald-400/20 flex flex-col gap-1">
-          <div id="mt-overview-pins" class="relative h-7 w-full overflow-visible" aria-label="บอลลูนจุดมาร์กเมดเลย์"></div>
+          <div id="mt-overview-pins" class="hidden" aria-hidden="true"></div>
           <div id="mt-overview-bar" class="relative h-11 w-full bg-[#091815] rounded-lg border border-emerald-400/25 overflow-hidden cursor-pointer select-none" title="แตะชื่อเพลงเพื่อรอเล่น หรือแตะ/ลากเพื่อข้ามเวลา">
             <canvas id="mt-overview-canvas" class="w-full h-full block"></canvas>
           </div>
@@ -1303,11 +1266,44 @@
   <!-- Settings Modal -->
   <div id="modal-settings" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-surface border border-subtle rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-subtle">
-        <h3 class="font-bold text-base">⚙ ตั้งค่า ExSoundStage</h3>
-        <button data-close="modal-settings" class="text-slate-400 hover:text-white text-xl leading-none">✕</button>
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-subtle">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center font-extrabold text-xs tracking-tighter shadow-sm" aria-hidden="true">ES</div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight">ExSoundStage</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent-soft uppercase">Stage v4.0</span>
+            </div>
+            <p class="text-[11px] text-slate-400">เมโทรนอมและดาต้าสำหรับเวที</p>
+          </div>
+        </div>
+        <button data-close="modal-settings" class="text-slate-400 hover:text-white text-xl leading-none p-1">✕</button>
       </div>
       <div class="p-5 overflow-y-auto flex flex-col gap-5 text-sm">
+        <!-- Quick Audio Tools moved from main header -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-reset-audio" type="button" class="py-2.5 px-3 rounded-xl bg-elevated border border-subtle hover:border-amber-400/50 text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <span>↻</span><span>รีเซ็ตระบบเสียง</span>
+          </button>
+          <button id="btn-open-mixer" type="button" class="py-2.5 px-3 rounded-xl bg-elevated border border-subtle hover:border-cyan-400/50 text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <span>🎚</span><span>ตั้งค่ามิกเซอร์</span>
+          </button>
+        </div>
+
+        <!-- Output Gain L / R moved from top VU meter bar -->
+        <div class="bg-[#0e1218] border border-subtle rounded-xl p-3.5 flex flex-col gap-2.5">
+          <div class="text-xs font-bold text-slate-300">ระดับเสียงออก L / R (Gain)</div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold text-sky-400 w-12 shrink-0">GAIN L</span>
+            <input type="range" id="out-vol-l" min="0" max="300" value="100" class="flex-1 h-1.5" aria-label="Gain L" />
+            <span id="out-vol-l-val" class="text-[11px] font-bold tabular-nums text-sky-300 w-14 text-right shrink-0">0.0 dB</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold text-amber-400 w-12 shrink-0">GAIN R</span>
+            <input type="range" id="out-vol-r" min="0" max="300" value="100" class="flex-1 h-1.5" aria-label="Gain R" />
+            <span id="out-vol-r-val" class="text-[11px] font-bold tabular-nums text-amber-300 w-14 text-right shrink-0">0.0 dB</span>
+          </div>
+        </div>
         <!-- Theme Picker -->
         <div>
           <div class="text-xs font-bold text-slate-300 mb-2">ธีมสีเวที</div>
@@ -1477,6 +1473,7 @@
       activeTab: 'metronome',
       dataNextAutoEnabled: false,
       mtCrossfadeEnabled: false,
+      defaultKey: 'Eb',
       dataNextOffsetMap: {}, // key: `${curSongId}__${nextSongId}` -> offsetSec relative to T1 end (negative=overlap, positive=gap)
       clockMode: 'clock', // 'clock' | 'show'
       showStartMs: 0,
@@ -2733,6 +2730,7 @@
       if (isDataPlaying) stopData(true);
 
       if (fromOffset !== null) dataPauseOffset = fromOffset;
+      try { analyzeAndStoreSongMeta(song); } catch (e) {}
       const showT2Play = track2CompareEnabled && state.dataSongs.length > 1;
       const playMaxDur = showT2Play ? getTimelineDurationSec() : (song.duration || 30);
       if (dataPauseOffset >= playMaxDur - 0.1) dataPauseOffset = 0;
@@ -3322,14 +3320,157 @@
       return dur1;
     }
 
+    // ==================== REAL AUDIO KEY & BPM ANALYZER (GOERTZEL + AUTO-CORRELATION, PERSISTENT) ====================
+    const _KEY_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const _KS_MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
+    const _KS_MINOR = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
+
+    function detectSongKeyFromBuffer(buf, musicChIdx = 1) {
+      if (!buf || !buf.sampleRate || buf.length < 8192) return null;
+      const sr = buf.sampleRate;
+      const chIdx = buf.numberOfChannels >= 2 ? musicChIdx : 0;
+      const data = buf.getChannelData(chIdx);
+      const chroma = new Float64Array(12);
+
+      const winSize = 4096;
+      const startSample = Math.floor(data.length * 0.15);
+      const endSample = Math.max(startSample + winSize, Math.floor(data.length * 0.85) - winSize);
+      const numWins = 18;
+      const step = Math.max(winSize, Math.floor((endSample - startSample) / numWins));
+
+      const freqs = [];
+      for (let midi = 48; midi <= 83; midi++) {
+        const f = 440 * Math.pow(2, (midi - 69) / 12);
+        const w = (2 * Math.PI * f) / sr;
+        freqs.push({ pc: midi % 12, coeff: 2 * Math.cos(w) });
+      }
+
+      for (let wi = 0; wi < numWins; wi++) {
+        const offset = startSample + wi * step;
+        if (offset + winSize > data.length) break;
+        let rms = 0;
+        for (let n = 0; n < winSize; n += 8) {
+          const v = data[offset + n];
+          rms += v * v;
+        }
+        if (rms < 0.001) continue;
+
+        for (let fi = 0; fi < freqs.length; fi++) {
+          const { pc, coeff } = freqs[fi];
+          let s1 = 0, s2 = 0;
+          for (let n = 0; n < winSize; n++) {
+            const hann = 0.5 - 0.5 * Math.cos((2 * Math.PI * n) / (winSize - 1));
+            const s0 = data[offset + n] * hann + coeff * s1 - s2;
+            s2 = s1;
+            s1 = s0;
+          }
+          const power = s1 * s1 + s2 * s2 - coeff * s1 * s2;
+          if (power > 0) chroma[pc] += Math.sqrt(power);
+        }
+      }
+
+      const norm = chroma.reduce((a, b) => a + b, 0);
+      if (norm <= 0) return null;
+
+      const corr = (arr, prof, rot) => {
+        let sx = 0, sy = 0;
+        for (let i = 0; i < 12; i++) { sx += arr[i]; sy += prof[(i + 12 - rot) % 12]; }
+        const mx = sx / 12, my = sy / 12;
+        let num = 0, dx2 = 0, dy2 = 0;
+        for (let i = 0; i < 12; i++) {
+          const dx = arr[i] - mx;
+          const dy = prof[(i + 12 - rot) % 12] - my;
+          num += dx * dy;
+          dx2 += dx * dx;
+          dy2 += dy * dy;
+        }
+        return (dx2 > 0 && dy2 > 0) ? (num / Math.sqrt(dx2 * dy2)) : -1;
+      };
+
+      let bestKey = 'Eb';
+      let bestScore = -2;
+      for (let k = 0; k < 12; k++) {
+        const scMaj = corr(chroma, _KS_MAJOR, k);
+        if (scMaj > bestScore) { bestScore = scMaj; bestKey = _KEY_NAMES[k]; }
+        const scMin = corr(chroma, _KS_MINOR, k);
+        if (scMin > bestScore) { bestScore = scMin; bestKey = _KEY_NAMES[k] + 'm'; }
+      }
+      return bestKey;
+    }
+
+    function detectSongBpmByAutoCorr(buf, chIdx = 0) {
+      if (!buf || !buf.sampleRate || buf.length < buf.sampleRate * 4) return null;
+      const sr = buf.sampleRate;
+      const data = buf.getChannelData(buf.numberOfChannels >= 2 ? chIdx : 0);
+      const segLen = Math.min(data.length, Math.floor(sr * 40));
+      const start = Math.max(0, Math.floor((data.length - segLen) * 0.5));
+      const hopSec = 0.01;
+      const hop = Math.max(1, Math.floor(sr * hopSec));
+      const nFrames = Math.floor(segLen / hop);
+      const env = new Float32Array(nFrames);
+
+      let prevEnergy = 0;
+      for (let f = 0; f < nFrames; f++) {
+        const base = start + f * hop;
+        let energy = 0;
+        const stride = Math.max(1, Math.floor(hop / 32));
+        for (let i = 0; i < hop && base + i < data.length; i += stride) {
+          const v = data[base + i];
+          energy += v * v;
+        }
+        env[f] = Math.max(0, energy - prevEnergy);
+        prevEnergy = energy;
+      }
+
+      let maxEnv = 0;
+      for (let i = 0; i < nFrames; i++) if (env[i] > maxEnv) maxEnv = env[i];
+      if (maxEnv <= 1e-6) return null;
+      for (let i = 0; i < nFrames; i++) env[i] /= maxEnv;
+
+      const minLag = Math.round((60 / 185) / hopSec);
+      const maxLag = Math.round((60 / 65) / hopSec);
+      let bestLag = -1;
+      let bestScore = -1;
+
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        let sum = 0;
+        const count = nFrames - lag;
+        for (let i = 0; i < count; i++) sum += env[i] * env[i + lag];
+        const candBpm = 60 / (lag * hopSec);
+        const weight = (candBpm >= 85 && candBpm <= 150) ? 1.08 : 1.0;
+        const score = (sum / Math.max(1, count)) * weight;
+        if (score > bestScore) { bestScore = score; bestLag = lag; }
+      }
+      if (bestLag <= 0) return null;
+      return Math.round((60 / (bestLag * hopSec)) * 10) / 10;
+    }
+
+    function analyzeAndStoreSongMeta(song) {
+      if (!song || !song.id) return;
+      const buf = (typeof dataAudioBuffers !== 'undefined') ? dataAudioBuffers[song.id] : null;
+      if (!buf) return;
+      let changed = false;
+      const clickSide = song.clickSide === 'R' ? 'R' : 'L';
+      const musicChIdx = clickSide === 'R' ? 0 : 1;
+      if (!song.keyAnalyzed) {
+        const k = detectSongKeyFromBuffer(buf, musicChIdx);
+        if (k) { song.key = k; song.keyAnalyzed = true; changed = true; }
+      }
+      if (!song.bpmAnalyzed && (!song.bpm || song.bpm === 120)) {
+        const b = detectSongBpmByAutoCorr(buf, clickSide === 'R' ? 1 : 0);
+        if (b) { song.bpm = b; song.bpmAnalyzed = true; changed = true; }
+      }
+      if (changed && typeof saveState === 'function') saveState();
+    }
+
     function drawWaveform(mode = 'data') {
       const isMtView = mode === 'mt';
       const canvas = document.getElementById(isMtView ? 'mt-waveform-canvas' : 'waveform-canvas');
       if (!canvas) return;
       const rect = canvas.parentElement.getBoundingClientRect();
       if (rect.width === 0) return;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.floor(rect.width * dpr);
       canvas.height = rect.height * dpr;
       const ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
@@ -3492,7 +3633,7 @@
         specGrad.addColorStop(0.90, '#a855f7'); // violet
         specGrad.addColorStop(1.00, '#f43f5e'); // rose red
 
-        for (let x = 0; x < cols; x++) {
+        for (let x = 0; x < cols; x += 2) {
           const t0 = winStart + x * secPerPx;
           const t1 = t0 + secPerPx;
           if (t1 < 0 || t0 > dur) continue;
@@ -3536,16 +3677,17 @@
             }
           }
 
-          ctx.globalAlpha = isPlayed ? 0.28 : 0.95;
-          ctx.fillStyle = specGrad;
+          ctx.globalAlpha = isPlayed ? 0.28 : 0.92;
+          // Low-CPU flat solid stereo split: Top (L) = sky blue, Bottom (R) = warm amber
+          ctx.fillStyle = isPlayed ? '#64748b' : '#38bdf8';
+          const tyTop = midTop - topMax * (laneH * 0.46);
+          const tyBot = midTop - topMin * (laneH * 0.46);
+          ctx.fillRect(x, tyTop, 1.6, Math.max(1, tyBot - tyTop));
 
-          const tyTop = midTop - topMax * (laneH * 0.44);
-          const tyBot = midTop - topMin * (laneH * 0.44);
-          ctx.fillRect(x, tyTop, 1.3, Math.max(1, tyBot - tyTop));
-
-          const byTop = midBot - botMax * (laneH * 0.44);
-          const byBot = midBot - botMin * (laneH * 0.44);
-          ctx.fillRect(x, byTop, 1.3, Math.max(1, byBot - byTop));
+          ctx.fillStyle = isPlayed ? '#64748b' : '#f59e0b';
+          const byTop = midBot - botMax * (laneH * 0.46);
+          const byBot = midBot - botMin * (laneH * 0.46);
+          ctx.fillRect(x, byTop, 1.6, Math.max(1, byBot - byTop));
         }
         ctx.globalAlpha = 1.0;
       }
@@ -3995,6 +4137,72 @@
       el.classList.remove('hidden');
     }
 
+    function attachMarkerPillDrag(btn, marker, dur, onMoveRedraw, onCommit, onTap) {
+      let down = false, dragging = false, startX = 0, holdTimer = null, origTime = Number(marker.time || 0);
+      const origLabel = btn.textContent;
+      const fmtMs = (t) => {
+        const s = Math.max(0, Number(t) || 0);
+        const mm = Math.floor(s / 60);
+        const ss = Math.floor(s % 60);
+        const ms = Math.round((s - Math.floor(s)) * 1000);
+        return `${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}.${String(ms).padStart(3,'0')}`;
+      };
+      const enterDrag = () => {
+        if (dragging) return;
+        dragging = true;
+        btn.style.cursor = 'grabbing';
+        btn.style.position = 'relative';
+        btn.style.zIndex = '40';
+        btn.style.boxShadow = '0 0 0 2px #fff, 0 0 14px var(--accent)';
+        btn.style.transform = 'scale(1.12)';
+        btn.textContent = `${origLabel} · ${fmtMs(marker.time)}`;
+        if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
+      };
+      btn.style.touchAction = 'none';
+      btn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        down = true;
+        dragging = false;
+        startX = e.clientX;
+        origTime = Number(marker.time || 0);
+        try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+        if (holdTimer) clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => { if (down) enterDrag(); }, 180);
+      });
+      btn.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (!dragging && Math.abs(dx) > 6) {
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          enterDrag();
+        }
+        if (!dragging) return;
+        e.preventDefault();
+        // Precision 0.001s/px drag left/right
+        marker.time = Math.max(0, Math.min(dur, Math.round((origTime + dx * 0.001) * 1000) / 1000));
+        btn.textContent = `${origLabel} · ${fmtMs(marker.time)}`;
+        if (onMoveRedraw) onMoveRedraw(marker.time);
+      });
+      const finish = (e) => {
+        if (!down) return;
+        down = false;
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        try { btn.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (dragging) {
+          dragging = false;
+          btn.style.cursor = '';
+          btn.style.zIndex = '';
+          btn.style.transform = '';
+          btn.textContent = origLabel;
+          if (onCommit) onCommit(marker.time);
+        } else {
+          if (onTap) onTap();
+        }
+      };
+      btn.addEventListener('pointerup', finish);
+      btn.addEventListener('pointercancel', finish);
+    }
+
     function renderDataMarkersBar() {
       const mBar = document.getElementById('data-markers-bar');
       const song = getActiveDataSong();
@@ -4003,7 +4211,7 @@
       const curT = getCurrentDataTime();
       const sortedMarkers = (song.markers || []).slice().sort((a, b) => a.time - b.time);
 
-      const addPill = (label, time, isActive) => {
+      const addPill = (label, time, isActive, markerObj = null) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = isActive
@@ -4013,22 +4221,42 @@
           b.style.boxShadow = '0 0 0 1px var(--accent), 0 0 12px var(--accent), 0 0 22px var(--accent-soft)';
         }
         b.textContent = label;
-        b.title = `${label} (${formatMMSS(time)})`;
-        b.addEventListener('click', () => {
-          seekToTime(time);
-          renderDataMarkersBar();
-          renderOverviewPins();
-          updateLoopRangeLabel();
-        });
+        b.title = `${label} (${formatMMSS(time)}) · กดค้างลากซ้าย/ขวาเพื่อขยับ (0.001s/px)`;
+        if (markerObj) {
+          attachMarkerPillDrag(b, markerObj, Math.max(1, song.duration || 30),
+            (newT) => {
+              if (!isDataPlaying) dataPauseOffset = newT;
+              drawWaveform();
+            },
+            () => {
+              saveState();
+              renderDataMarkersBar();
+              drawWaveform();
+              try { renderMtMarkersBar(); } catch (e) {}
+              updateLoopRangeLabel();
+            },
+            () => {
+              seekToTime(markerObj.time);
+              renderDataMarkersBar();
+              updateLoopRangeLabel();
+            }
+          );
+        } else {
+          b.addEventListener('click', () => {
+            seekToTime(time);
+            renderDataMarkersBar();
+            updateLoopRangeLabel();
+          });
+        }
         mBar.appendChild(b);
       };
 
       const hasOrigin = sortedMarkers.some(m => m.time < 0.2);
-      if (!hasOrigin) addPill('ต้นเพลง', 0, curT < (sortedMarkers[0] ? sortedMarkers[0].time : 0.5) - 0.15);
+      if (!hasOrigin) addPill('ต้นเพลง', 0, curT < (sortedMarkers[0] ? sortedMarkers[0].time : 0.5) - 0.15, null);
       sortedMarkers.forEach((m, i) => {
         const nextT = sortedMarkers[i + 1] ? sortedMarkers[i + 1].time : (song.duration || 9999) + 1;
         const isActive = curT >= m.time - 0.15 && curT < nextT - 0.15;
-        addPill(m.label, m.time, isActive);
+        addPill(m.label, m.time, isActive, m);
       });
       updateLoopRangeLabel();
     }
@@ -4637,7 +4865,8 @@
     })();
     document.getElementById('btn-reset-audio').addEventListener('click', resetAudioEngine);
     document.getElementById('btn-mixer-reset').addEventListener('click', resetAudioEngine);
-    document.getElementById('btn-open-mixer').addEventListener('click', () => { syncMixerModalUI(); openModal('modal-mixer'); });
+    document.getElementById('btn-open-mixer').addEventListener('click', () => {
+      try { closeModal('modal-settings'); } catch (e) {} syncMixerModalUI(); openModal('modal-mixer'); });
     document.getElementById('btn-open-settings').addEventListener('click', () => { syncSettingsUI(); openModal('modal-settings'); });
     document.getElementById('btn-open-setlist').addEventListener('click', () => { renderSetlistModal(); openModal('modal-setlist'); });
 
@@ -5689,8 +5918,28 @@
           b.style.color = baseTxt;
         }
         b.textContent = m.label || 'มาร์ก';
-        b.title = `${m.label || 'มาร์ก'}${m.fromSong ? ' · ' + m.fromSong : ''} (${formatMMSS(m.time || 0)})`;
-        b.addEventListener('click', () => cueToMtTime(m.time || 0, m.label || 'มาร์ก'));
+        b.title = `${m.label || 'มาร์ก'}${m.fromSong ? ' · ' + m.fromSong : ''} (${formatMMSS(m.time || 0)}) · กดค้างลากซ้าย/ขวาเพื่อขยับ (0.001s/px)`;
+        attachMarkerPillDrag(b, m, Math.max(10, getMtFullTimelineDur()),
+          (newT) => {
+            if (m.srcMarker) {
+              m.srcMarker.time = Math.max(0, Math.round((newT - (m.clipStart || 0)) * 1000) / 1000);
+            }
+            if (!(isDataPlaying && track2CompareEnabled)) mtPauseOffset = newT;
+            drawWaveform('mt');
+            const mtCurEl = document.getElementById('mt-time-current');
+            if (mtCurEl) mtCurEl.textContent = formatMMSS(newT);
+          },
+          () => {
+            if (m.srcMarker) {
+              m.srcMarker.time = Math.max(0, Math.round((m.time - (m.clipStart || 0)) * 1000) / 1000);
+            }
+            saveState();
+            renderMtMarkersBar();
+            drawWaveform('mt');
+            try { renderDataMarkersBar(); renderD2MarkersBar(); } catch (err) {}
+          },
+          () => cueToMtTime(m.time || 0, m.label || 'มาร์ก')
+        );
         bar.appendChild(b);
       });
     }
@@ -6035,9 +6284,20 @@
           dataAudioUrls[id] = objUrl;
           const cleanTitle = file.name.replace(/\.[^.]+$/, '');
           const bpmM = cleanTitle.match(/\b([5-9]\d|1\d\d|2[0-3]\d)\s*(?:bpm)?\b/i);
-          const parsedBpm = bpmM ? Number(bpmM[1]) : null;
-          const keyM = cleanTitle.match(/(?:^|[\s\-_\(])([A-G][#b]?m?)(?:$|[\s\-_\)])/);
-          const parsedKey = keyM ? keyM[1] : '-';
+          let parsedBpm = bpmM ? Number(bpmM[1]) : null;
+          let parsedKey = 'Eb';
+          let keyAnalyzed = false;
+          let bpmAnalyzed = !!parsedBpm;
+          if (buf) {
+            try {
+              const detKey = detectSongKeyFromBuffer(buf, 1);
+              if (detKey) { parsedKey = detKey; keyAnalyzed = true; }
+              if (!parsedBpm) {
+                const detBpm = detectSongBpmByAutoCorr(buf, 0);
+                if (detBpm) { parsedBpm = detBpm; bpmAnalyzed = true; }
+              }
+            } catch (e) {}
+          }
           const peaks = [];
           if (buf) {
             const ch = buf.getChannelData(0);
@@ -6059,6 +6319,8 @@
             title: cleanTitle,
             bpm: parsedBpm,
             key: parsedKey,
+            keyAnalyzed,
+            bpmAnalyzed,
             duration: durSec || 180,
             vol: 0.9,
             clickSide: 'L',
@@ -7160,9 +7422,9 @@
 
       const cols = Math.floor(w);
       const secPerPx = winDur / w;
-      for (let x = 0; x < cols; x++) {
+      for (let x = 0; x < cols; x += 2) {
         const t0 = winStart + x * secPerPx;
-        const t1 = t0 + secPerPx;
+        const t1 = t0 + secPerPx * 2;
         if (t1 < 0 || t0 > dur) continue;
         const isPlayed = x < playheadX;
 
@@ -7197,15 +7459,16 @@
           }
         }
 
-        ctx.globalAlpha = isPlayed ? 0.28 : 0.95;
-        ctx.fillStyle = specGrad;
-        // Mirrored vertical orientation for Deck 2: Top lane = R (facing D1 R!), Bottom lane = L
-        const ryTop = midTop - botMax * (laneH * 0.44);
-        const ryBot = midTop - botMin * (laneH * 0.44);
-        ctx.fillRect(x, ryTop, 1.3, Math.max(1, ryBot - ryTop));
-        const lyTop = midBot - topMax * (laneH * 0.44);
-        const lyBot = midBot - topMin * (laneH * 0.44);
-        ctx.fillRect(x, lyTop, 1.3, Math.max(1, lyBot - lyTop));
+        ctx.globalAlpha = isPlayed ? 0.28 : 0.92;
+        // Low-CPU flat solid mirrored stereo split: Top (R) = amber facing D1 R, Bottom (L) = sky blue
+        ctx.fillStyle = isPlayed ? '#64748b' : '#f59e0b';
+        const ryTop = midTop - botMax * (laneH * 0.46);
+        const ryBot = midTop - botMin * (laneH * 0.46);
+        ctx.fillRect(x, ryTop, 1.6, Math.max(1, ryBot - ryTop));
+        ctx.fillStyle = isPlayed ? '#64748b' : '#38bdf8';
+        const lyTop = midBot - topMax * (laneH * 0.46);
+        const lyBot = midBot - topMin * (laneH * 0.46);
+        ctx.fillRect(x, lyTop, 1.6, Math.max(1, lyBot - lyTop));
       }
       ctx.globalAlpha = 1.0;
 
@@ -7586,18 +7849,29 @@
           btn.style.boxShadow = '0 0 0 1px var(--accent), 0 0 12px var(--accent), 0 0 22px var(--accent-soft)';
         }
         btn.textContent = m.label;
-        btn.title = `${m.label} (${formatMMSS(m.time)})`;
-        btn.addEventListener('click', () => {
-          if (d2IsPlaying) playD2(m.time);
-          else { d2PauseOffset = m.time; updateD2TransportUI(); drawDataTrack2Waveform(); }
-          if (d2LoopSection) {
-            const b = getD2SectionBounds(m.time);
-            d2LoopStart = b.start;
-            d2LoopEnd = b.end;
+        btn.title = `${m.label} (${formatMMSS(m.time)}) · กดค้างลากซ้าย/ขวาเพื่อขยับ (0.001s/px)`;
+        attachMarkerPillDrag(btn, m, Math.max(1, song.duration || 30),
+          (newT) => {
+            if (!d2IsPlaying) d2PauseOffset = newT;
+            drawDataTrack2Waveform();
+          },
+          () => {
+            saveState();
+            renderD2MarkersBar();
+            drawDataTrack2Waveform();
+            try { renderMtMarkersBar(); } catch (e) {}
+          },
+          () => {
+            if (d2IsPlaying) playD2(m.time);
+            else { d2PauseOffset = m.time; updateD2TransportUI(); drawDataTrack2Waveform(); }
+            if (d2LoopSection) {
+              const b = getD2SectionBounds(m.time);
+              d2LoopStart = b.start;
+              d2LoopEnd = b.end;
+            }
+            renderD2MarkersBar();
           }
-          renderD2OverviewPins();
-          renderD2MarkersBar();
-        });
+        );
         bar.appendChild(btn);
       });
     }
@@ -8074,6 +8348,40 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+  </script>
+  <script>
+    (function wireDataPlaylistDrawer() {
+      const modal = document.getElementById('modal-data-playlist');
+      const openBtn = document.getElementById('btn-open-data-playlist');
+      const closeM = document.getElementById('btn-close-data-playlist');
+      const closeD = document.getElementById('btn-close-data-playlist-desk');
+      const updateCount = () => {
+        const cEl = document.getElementById('data-playlist-count');
+        if (cEl && typeof state !== 'undefined' && Array.isArray(state.dataSongs)) {
+          cEl.textContent = String(state.dataSongs.length);
+        }
+      };
+      window.updateDataPlaylistCountBadge = updateCount;
+      const openPl = () => {
+        if (!modal) return;
+        updateCount();
+        modal.classList.remove('hidden');
+      };
+      const closePl = () => {
+        if (!modal) return;
+        modal.classList.add('hidden');
+      };
+      openBtn?.addEventListener('click', openPl);
+      closeM?.addEventListener('click', closePl);
+      closeD?.addEventListener('click', closePl);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closePl();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closePl();
+      });
+      setTimeout(updateCount, 300);
+    })();
   </script>
 </body>
 </html>
