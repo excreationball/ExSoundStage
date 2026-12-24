@@ -257,32 +257,23 @@
       </div>
     </div>
 
-    <!-- Compact Transport + Tabs + Settings (no ES brand / no Mixer / no Reset Audio here) -->
+    <!-- Compact Tabs + Settings (Play/Pause/Stop moved to fixed bottom dock) -->
     <div class="max-w-7xl mx-auto px-2 sm:px-4 py-1.5 flex items-center justify-between gap-1.5 sm:gap-2">
-      <button type="button" id="btn-nav-play" title="เล่นหน้าปัจจุบัน" class="h-9 sm:h-10 px-2.5 sm:px-4 rounded-xl bg-accent hover:brightness-110 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition shadow whitespace-nowrap shrink-0">
-        <span id="nav-play-icon">▶</span><span id="nav-play-label" class="hidden sm:inline">เล่น</span>
-      </button>
-      <nav class="flex-1 flex items-center justify-center bg-elevated p-0.5 sm:p-1 rounded-xl border border-subtle gap-0.5 min-w-0 overflow-x-auto no-scrollbar" aria-label="โหมดหลัก">
-        <button data-tab="metronome" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-accent whitespace-nowrap">
-          ♩ <span class="hidden sm:inline">เมโทรนอม</span>
+      <nav class="flex-1 flex items-center justify-around bg-elevated p-0.5 sm:p-1 rounded-xl border border-subtle gap-0.5 min-w-0" aria-label="โหมดหลัก">
+        <button data-tab="metronome" class="tab-btn flex-1 px-1.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-accent whitespace-nowrap">
+          ♩ <span>นอม</span>
         </button>
-        <button data-tab="loop" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+        <button data-tab="loop" class="tab-btn flex-1 px-1.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
           ▦ <span>Loop</span>
         </button>
-        <button data-tab="data" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
-          🎵 <span class="hidden sm:inline">ดาต้า</span>
+        <button data-tab="data" class="tab-btn flex-1 px-1.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+          🎵 <span>ดาต้า</span>
         </button>
-        <button data-tab="multitrack" class="tab-btn px-2 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
-          ▤ <span class="hidden sm:inline">Multi</span>
+        <button data-tab="multitrack" class="tab-btn flex-1 px-1.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">
+          ▤ <span>Multi</span>
         </button>
       </nav>
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" id="btn-nav-pause" title="พักการเล่น (จำตำแหน่งเดิม)" class="h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl bg-[#00d4ff] hover:bg-[#38e0ff] text-[#041824] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition whitespace-nowrap shrink-0">
-          <span>❚❚</span><span class="hidden md:inline">พัก</span>
-        </button>
-        <button type="button" id="btn-nav-stop" title="หยุดหน้าปัจจุบัน" class="h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl bg-[#ff3b3b] hover:bg-[#ff5252] border border-red-300/70 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition whitespace-nowrap shrink-0">
-          <span>■</span><span class="hidden md:inline">หยุด</span>
-        </button>
         <button type="button" id="btn-nav-fade" class="hidden" aria-hidden="true" tabindex="-1"></button>
         <button id="btn-open-settings" title="ตั้งค่า" class="h-9 sm:h-10 w-9 sm:w-10 rounded-xl bg-elevated border border-subtle hover:border-white/25 text-slate-200 transition text-sm flex items-center justify-center shrink-0" aria-label="เปิดตั้งค่า">
           ⚙
@@ -292,12 +283,12 @@
   </header>
 
   <!-- Main Stage Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 flex flex-col gap-4">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 pt-2 sm:pt-3 pb-24 sm:pb-28 flex flex-col gap-4">
 
     <!-- ==================== TAB 1: METRONOME ==================== -->
-    <section id="view-metronome" class="flex flex-col gap-4">
-      <!-- Setlist / Active Song Banner -->
-      <div class="bg-surface border border-subtle rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-2">
+    <section id="view-metronome" class="flex flex-col gap-2">
+      <!-- Setlist / Active Song Banner (hidden per user request; stubs preserved for JS) -->
+      <div class="hidden" aria-hidden="true">
         <button id="btn-song-prev" class="w-10 h-10 rounded-xl bg-elevated hover:bg-white/10 text-xl font-bold flex items-center justify-center shrink-0 transition" aria-label="เพลงก่อนหน้า">‹</button>
         <div class="flex-1 min-w-0 text-center cursor-pointer px-2" id="active-song-area">
           <div class="flex items-center justify-center gap-2 text-xs text-slate-400">
@@ -316,23 +307,23 @@
       </div>
 
       <!-- Main Metronome Console -->
-      <div class="bg-surface border border-subtle rounded-2xl p-4 sm:p-6 flex flex-col gap-5">
+      <div class="bg-surface border border-subtle rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
         <!-- Beat Lights Row -->
-        <div id="beat-lights" class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap min-h-[48px]"></div>
+        <div id="beat-lights" class="flex items-center justify-center gap-2 flex-wrap min-h-[36px]"></div>
 
         <!-- BPM Big Control -->
         <div class="flex items-center justify-center gap-3 sm:gap-6">
-          <button id="btn-bpm-minus" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-elevated border border-subtle hover:border-white/25 text-2xl sm:text-3xl font-bold active:scale-95 transition" aria-label="ลด BPM">−</button>
+          <button id="btn-bpm-minus" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-elevated border border-subtle hover:border-white/25 text-2xl font-bold active:scale-95 transition" aria-label="ลด BPM">−</button>
           <div class="flex flex-col items-center gap-1">
             <button id="btn-bpm-display" class="flex flex-col items-center px-6 sm:px-10 py-3 rounded-2xl hover:bg-elevated/70 active:scale-95 active:bg-accent-soft transition cursor-pointer" title="แตะเพื่อ TAP ความเร็ว">
-              <span id="metro-bpm-value" class="text-6xl sm:text-7xl md:text-8xl font-extrabold leading-none tabular-nums tracking-tight">120</span>
+              <span id="metro-bpm-value" class="text-5xl sm:text-6xl md:text-7xl font-extrabold leading-none tabular-nums tracking-tight">120</span>
               <span class="text-xs font-bold text-slate-400 mt-1 tracking-widest uppercase">BPM · <span id="metro-meter-label">4/4</span> · <span class="text-accent">แตะเพื่อ TAP</span></span>
             </button>
             <button id="btn-bpm-type" class="text-[11px] font-semibold text-slate-400 hover:text-white px-2.5 py-0.5 rounded-lg hover:bg-elevated transition">
               ✎ พิมพ์ตัวเลข BPM
             </button>
           </div>
-          <button id="btn-bpm-plus" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-elevated border border-subtle hover:border-white/25 text-2xl sm:text-3xl font-bold active:scale-95 transition" aria-label="เพิ่ม BPM">+</button>
+          <button id="btn-bpm-plus" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-elevated border border-subtle hover:border-white/25 text-2xl font-bold active:scale-95 transition" aria-label="เพิ่ม BPM">+</button>
         </div>
 
         <!-- Subdivision + Meter + Tap -->
@@ -362,18 +353,18 @@
 
         <!-- Transport Buttons (Count-in & Play) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full mx-auto">
-          <button id="btn-count-in" class="h-14 sm:h-16 rounded-2xl bg-elevated border border-subtle hover:border-white/30 text-lg font-extrabold tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <button id="btn-count-in" class="h-11 sm:h-12 rounded-xl bg-elevated border border-subtle hover:border-white/30 text-sm sm:text-base font-extrabold tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
             <span class="px-2 py-0.5 rounded bg-white/10 text-xs font-bold">C</span>
             <span id="count-in-label">1234 นับเข้า</span>
           </button>
-          <button id="btn-metro-play" class="h-14 sm:h-16 rounded-2xl bg-accent text-lg font-extrabold tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-lg">
+          <button id="btn-metro-play" class="h-11 sm:h-12 rounded-xl bg-accent text-sm sm:text-base font-extrabold tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-lg">
             <span id="metro-play-icon">▶</span>
             <span id="metro-play-label">เล่น</span>
           </button>
         </div>
 
-        <!-- Pre-stage Sound Check Strip -->
-        <div class="bg-elevated/70 border border-subtle rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Pre-stage Sound Check Strip (removed per user request; hidden stubs preserved) -->
+        <div class="hidden" aria-hidden="true">
           <div class="flex items-center gap-2 text-xs sm:text-sm">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
             <span class="font-semibold">เช็กเสียงก่อนขึ้นเวที</span>
@@ -391,39 +382,32 @@
         </div>
       </div>
 
-      <!-- Metronome Preset Cards Section -->
-      <div class="flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider">การ์ดเมโทรนอม</h2>
-            <span id="metro-page-indicator" class="text-xs text-slate-400"></span>
+      <!-- Compact Metronome Preset Cards (Edit/Add moved to Settings menu) -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-1.5">
+            <h2 class="text-xs font-bold text-slate-300 uppercase tracking-wider">การ์ดเมโทรนอม</h2>
+            <span id="metro-page-indicator" class="text-[10px] text-slate-400"></span>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-metro-edit-toggle" class="px-3 py-1.5 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-semibold transition">
-              ✎ แก้ไข
-            </button>
-            <button id="btn-metro-add-card" class="px-3 py-1.5 rounded-lg bg-accent-soft hover:opacity-90 text-xs font-bold transition">
-              ＋ เพิ่มการ์ด
-            </button>
-          </div>
+          <span class="text-[10px] text-slate-500">ตั้งค่าเพิ่ม/แก้ไขใน ⚙</span>
         </div>
-        <div id="metro-cards-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+        <div id="metro-cards-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2"></div>
       </div>
     </section>
 
     <!-- ==================== TAB 2: LOOP SEQUENCER ==================== -->
-    <section id="view-loop" class="hidden flex-col gap-4">
+    <section id="view-loop" class="hidden flex-col gap-2">
       <!-- Loop Header & Transport -->
-      <div class="bg-surface border border-subtle rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-surface border border-subtle rounded-xl p-2 sm:p-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 sm:gap-3">
-          <button id="btn-loop-play" class="px-5 h-11 rounded-xl bg-accent font-extrabold text-sm sm:text-base active:scale-95 transition flex items-center gap-1.5 shadow">
+          <button id="btn-loop-play" class="px-3.5 h-9 rounded-lg bg-accent font-extrabold text-xs sm:text-sm active:scale-95 transition flex items-center gap-1.5 shadow">
             <span id="loop-play-icon">▶</span> <span id="loop-play-label">เล่น</span>
           </button>
-          <button id="btn-loop-restart" class="w-11 h-11 rounded-xl bg-elevated border border-subtle hover:border-white/25 text-lg font-bold transition" title="เริ่มใหม่">↻</button>
+          <button id="btn-loop-restart" class="w-9 h-9 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-base font-bold transition" title="เริ่มใหม่">↻</button>
           <div class="flex items-center bg-elevated rounded-xl border border-subtle overflow-hidden">
-            <button id="btn-loop-bpm-minus" class="w-9 h-11 hover:bg-white/10 font-bold text-lg">−</button>
+            <button id="btn-loop-bpm-minus" class="w-8 h-9 hover:bg-white/10 font-bold text-base">−</button>
             <span id="loop-bpm-value" class="px-3 text-base sm:text-lg font-extrabold tabular-nums">120</span>
-            <button id="btn-loop-bpm-plus" class="w-9 h-11 hover:bg-white/10 font-bold text-lg">+</button>
+            <button id="btn-loop-bpm-plus" class="w-8 h-9 hover:bg-white/10 font-bold text-base">+</button>
           </div>
           <span class="hidden sm:inline text-xs font-semibold text-slate-400">BPM</span>
         </div>
@@ -502,129 +486,133 @@
             </div>
             <input type="range" id="data-speed-slider" min="-20" max="20" step="1" value="0" class="w-full" aria-label="ปรับความเร็วเพลงแบบเรียลไทม์" />
           </div>
-          <button type="button" id="btn-data-speed-reset" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/30 text-[11px] font-bold text-slate-300 hover:text-white shrink-0 transition">
-            รีเซ็ต 0
-          </button>
+          <span class="text-[10px] font-semibold text-slate-400 text-right">แตะแถบ 2 ครั้งเพื่อรีเซ็ต 0</span>
+          <button type="button" id="btn-data-speed-reset" class="hidden" aria-hidden="true">รีเซ็ต 0</button>
         </div>
 
         <!-- Collapsible Deck 1 Gain Slider (opened by 🔊 Gain D1 button near markers) -->
-        <div id="d1-gain-panel" class="hidden absolute top-11 right-3 z-40 w-[260px] sm:w-[280px] rounded-2xl bg-[#10151f]/95 backdrop-blur-md border border-emerald-400/45 shadow-2xl px-3.5 py-3 flex items-center gap-2.5">
-          <span class="text-xs font-extrabold text-slate-300 shrink-0">Gain D1</span>
-          <input type="range" id="d1-gain-slider" min="0" max="200" step="1" value="100" class="flex-1 h-1.5" aria-label="ปรับความดัง Deck 1" />
-          <span id="d1-gain-lbl" class="text-xs font-extrabold tabular-nums text-accent w-12 text-right shrink-0">100%</span>
-          <button type="button" id="btn-d1-gain-reset" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/30 text-[10px] font-bold text-slate-300 shrink-0">100%</button>
+        <div id="d1-gain-panel" class="hidden absolute top-11 right-3 z-40 w-[260px] sm:w-[280px] rounded-2xl bg-[#10151f]/95 backdrop-blur-md border border-emerald-400/45 shadow-2xl px-3.5 py-2.5 flex flex-col gap-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-extrabold text-slate-300 shrink-0">Gain D1</span>
+            <input type="range" id="d1-gain-slider" min="0" max="200" step="1" value="100" class="flex-1 h-1.5" aria-label="ปรับความดัง Deck 1" />
+            <span id="d1-gain-lbl" class="text-xs font-extrabold tabular-nums text-accent w-11 text-right shrink-0">100%</span>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-400 text-right">แตะแถบ 2 ครั้งเพื่อรีเซ็ต 100%</span>
+          <button type="button" id="btn-d1-gain-reset" class="hidden" aria-hidden="true">100%</button>
         </div>
 
         <!-- Control Strip: Loop, Markers (left) | Speed, Gain, Add Mark, Zoom, Edit ☰ (right) -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[#0f1013] border-b border-white/10">
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 flex-1 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-2.5 py-1.5 bg-[#0f1013] border-b border-white/10 min-w-0">
+          <div class="flex items-center gap-1.5 overflow-x-auto py-1.5 px-1 -my-1 flex-1 min-w-0 w-full">
             <div class="flex items-center gap-1.5 shrink-0" id="data-markers-bar"></div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="btn-d1-speed-pop" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-amber-400/50 text-xs font-bold tabular-nums text-amber-300 transition flex items-center gap-1" title="ปรับความเร็ว Deck 1">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span id="d1-speed-pop-lbl">120 BPM</span>
+          <div class="flex items-center justify-between sm:justify-end gap-1 w-full sm:w-auto min-w-0 shrink-0">
+            <button type="button" id="btn-d1-speed-pop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-amber-400/50 text-[11px] font-bold tabular-nums text-amber-300 transition flex items-center gap-1 whitespace-nowrap shrink-0" title="ปรับความเร็ว Deck 1">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span id="d1-speed-pop-lbl">120 BPM</span>
             </button>
-            <button type="button" id="btn-d1-gain-pop" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-xs font-bold tabular-nums text-emerald-300 transition" title="เปิด/ปิดตัวปรับความดัง Gain D1">
+            <button type="button" id="btn-d1-gain-pop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-[11px] font-bold tabular-nums text-emerald-300 transition whitespace-nowrap shrink-0" title="เปิด/ปิดตัวปรับความดัง Gain D1">
               🔊 <span id="d1-gain-pop-lbl">100%</span>
             </button>
-            <button id="btn-data-toggle-loop" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-semibold transition" title="วนท่อน (L)">
+            <button id="btn-data-toggle-loop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-semibold transition shrink-0" title="วนท่อน (L)">
               🔁
             </button>
-            <button id="btn-data-add-marker" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-semibold transition">
+            <button id="btn-data-add-marker" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-semibold transition whitespace-nowrap shrink-0">
               🔖 มาร์ก
             </button>
-            <button id="btn-data-zoom" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-bold tabular-nums text-slate-200 transition" title="สลับระยะซูมกราฟ">
+            <button id="btn-data-zoom" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-bold tabular-nums text-slate-200 transition whitespace-nowrap shrink-0" title="สลับระยะซูมกราฟ">
               8s
             </button>
-            <button id="btn-data-edit-markers" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-bold transition" title="แก้ไขจุดมาร์ก">
+            <button id="btn-data-edit-markers" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-bold transition shrink-0" title="แก้ไขจุดมาร์ก">
               ☰
             </button>
           </div>
         </div>
 
-        <!-- Full-Song Overview Seekbar with Clickable Marker Balloons -->
-        <div class="px-3 pt-1.5 pb-1.5 bg-[#0b0e14] border-b border-white/10 flex flex-col gap-1">
+        <!-- D1 Info Strip (moved outside waveform for unobstructed view) -->
+        <div id="d1-overlay-wrap" class="px-2.5 py-1 bg-[#0b0f17] border-b border-white/10 flex items-center justify-between gap-2 min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0 flex-1">
+            <span class="px-1.5 py-0.5 rounded bg-accent-soft border border-white/15 text-[10px] font-extrabold text-accent shrink-0">D1</span>
+            <span id="on-air-badge" class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-elevated text-slate-400 border border-subtle shrink-0">STANDBY</span>
+            <h2 id="data-song-title" class="text-xs font-extrabold text-white truncate min-w-0">เดโม ป็อปร็อก (Built-in)</h2>
+            <span id="data-song-meta" class="hidden sm:inline text-[10px] font-bold text-slate-300 tabular-nums shrink-0">120 BPM · Key C</span>
+            <span id="data-swap-indicator" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[9px] font-bold shrink-0">⇄ สลับ L↔R</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="data-loop-range-label" class="text-[10px] text-sky-400 font-semibold hidden shrink-0"></span>
+            <span class="text-[11px] font-extrabold tabular-nums text-accent shrink-0">
+              <span id="data-time-current">00:00</span><span class="text-slate-500 font-normal"> / </span><span id="data-time-total" class="text-slate-300">00:00</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Full-Song Overview Seekbar -->
+        <div class="px-2.5 py-1 bg-[#0b0e14] border-b border-white/10 flex flex-col gap-1">
           <div id="data-overview-pins" class="hidden" aria-hidden="true"></div>
           <div id="data-overview-bar" class="relative h-6 w-full bg-[#101622] rounded-lg border border-white/25 overflow-hidden cursor-pointer select-none" title="แตะหรือลากเพื่อข้ามไปช่วงใดก็ได้ของเพลง">
             <canvas id="data-overview-canvas" class="w-full h-full block"></canvas>
           </div>
         </div>
 
-        <!-- Dual-Lane Scrolling Waveform Canvas (with D1 Title, Status & Time inside) -->
-        <div class="relative h-24 sm:h-28 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none" id="waveform-wrapper" style="touch-action:none; border-bottom: 2px solid var(--accent);">
+        <!-- Dual-Lane Scrolling Waveform Canvas (Clean & Expanded) -->
+        <div class="relative h-32 sm:h-40 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none" id="waveform-wrapper" style="touch-action:none; border-bottom: 2px solid var(--accent);">
           <canvas id="waveform-canvas" class="w-full h-full block"></canvas>
-          <!-- Overlay: D1 Status + Song Title + Meta + Time -->
-          <div id="d1-overlay-wrap" class="pointer-events-none absolute top-2 left-2.5 right-16 z-10 flex items-center gap-2 flex-wrap">
-            <div class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-black/70 backdrop-blur-sm border border-white/15 shadow-lg max-w-full min-w-0">
-              <span class="px-1.5 py-0.5 rounded bg-accent-soft border border-white/15 text-[10px] font-extrabold text-accent shrink-0">D1</span>
-              <span id="on-air-badge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-elevated text-slate-400 border border-subtle shrink-0">STANDBY</span>
-              <h2 id="data-song-title" class="text-xs sm:text-sm font-extrabold text-white truncate">เดโม ป็อปร็อก (Built-in)</h2>
-              <span id="data-song-meta" class="hidden sm:inline text-[10px] font-bold text-slate-300 tabular-nums shrink-0">120 BPM · Key C</span>
-              <span id="data-swap-indicator" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[9px] font-bold shrink-0">⇄ สลับ L↔R</span>
-              <span class="text-slate-600 shrink-0">|</span>
-              <span class="text-xs font-extrabold tabular-nums text-accent shrink-0">
-                <span id="data-time-current">00:00</span><span class="text-slate-500 font-normal"> / </span><span id="data-time-total" class="text-slate-300">00:00</span>
-              </span>
-              <span id="data-loop-range-label" class="text-[10px] text-sky-400 font-semibold hidden shrink-0"></span>
-            </div>
-          </div>
-          <div class="pointer-events-none absolute top-2 right-2.5 px-2 py-0.5 rounded bg-black/65 border border-sky-400/35 text-[10px] font-extrabold text-sky-300">L</div>
-          <div class="pointer-events-none absolute bottom-2 right-2.5 px-2 py-0.5 rounded bg-black/65 border border-amber-400/45 text-[10px] font-extrabold text-amber-300">R · D1</div>
+          <div class="pointer-events-none absolute top-1.5 right-2 px-1.5 py-0.5 rounded bg-black/55 border border-sky-400/35 text-[9px] font-extrabold text-sky-300">L</div>
+          <div class="pointer-events-none absolute bottom-1.5 right-2 px-1.5 py-0.5 rounded bg-black/55 border border-amber-400/45 text-[9px] font-extrabold text-amber-300">R · D1</div>
         </div>
       </div>
 
       <!-- Independent Data Deck 2 (Flipped vertically so R of D1 faces R of D2!) -->
       <div id="data-t2-card" class="relative bg-[#0b1320] border border-sky-400/35 border-t-0 rounded-b-2xl overflow-hidden flex flex-col shadow-xl -mt-2.5 transition-shadow duration-200">
-        <!-- Full-Size Dual-Lane L/R Rainbow Waveform View (with D2 Title, Status & Time inside) -->
-        <div id="data-t2-timeline" class="relative h-24 sm:h-28 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none touch-none" title="แตะหรือลากเพื่อเลื่อนเวลา Deck 2 (ทำงานแยกอิสระจาก Deck 1)">
+        <!-- Full-Size Dual-Lane L/R Waveform View (Clean & Expanded) -->
+        <div id="data-t2-timeline" class="relative h-32 sm:h-40 w-full bg-[#07090d] overflow-hidden cursor-ew-resize select-none touch-none" title="แตะหรือลากเพื่อเลื่อนเวลา Deck 2 (ทำงานแยกอิสระจาก Deck 1)">
           <canvas id="data-t2-waveform-canvas" class="w-full h-full block"></canvas>
-          <!-- Overlay: D2 Status + Song Title + Meta + Time -->
-          <div id="d2-overlay-wrap" class="pointer-events-none absolute bottom-2 left-2.5 right-16 z-10 flex items-center gap-2 flex-wrap">
-            <div class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-black/70 backdrop-blur-sm border border-sky-400/30 shadow-lg max-w-full min-w-0">
-              <span class="px-1.5 py-0.5 rounded bg-sky-500/25 border border-sky-400/50 text-sky-200 text-[10px] font-extrabold shrink-0">D2</span>
-              <span id="d2-on-air-badge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-elevated text-slate-400 border border-subtle shrink-0">STANDBY</span>
-              <span id="d2-song-title" class="text-xs sm:text-sm font-extrabold text-white truncate"></span>
-              <span id="d2-song-meta" class="hidden sm:inline text-[10px] font-bold text-slate-300 tabular-nums shrink-0">-</span>
-              <span class="text-slate-600 shrink-0">|</span>
-              <span class="text-xs font-extrabold tabular-nums text-sky-300 shrink-0">
-                <span id="d2-time-current">00:00</span><span class="text-slate-500 font-normal"> / </span><span id="d2-time-total" class="text-slate-400">00:00</span>
-              </span>
-            </div>
-          </div>
-          <div class="pointer-events-none absolute top-2 right-2.5 px-2 py-0.5 rounded bg-black/65 border border-amber-400/45 text-[10px] font-extrabold text-amber-300">R · D2</div>
-          <div class="pointer-events-none absolute bottom-2 right-2.5 px-2 py-0.5 rounded bg-black/65 border border-sky-400/35 text-[10px] font-extrabold text-sky-300">L</div>
+          <div class="pointer-events-none absolute top-1.5 right-2 px-1.5 py-0.5 rounded bg-black/55 border border-amber-400/45 text-[9px] font-extrabold text-amber-300">R · D2</div>
+          <div class="pointer-events-none absolute bottom-1.5 right-2 px-1.5 py-0.5 rounded bg-black/55 border border-sky-400/35 text-[9px] font-extrabold text-sky-300">L</div>
         </div>
 
-        <!-- Full-Song Overview Seekbar with Theme-Colored Marker Balloons -->
-        <div class="px-3 pt-1.5 pb-1.5 bg-[#0b0e14] border-t border-white/10 flex flex-col gap-1">
+        <!-- Full-Song Overview Seekbar -->
+        <div class="px-2.5 py-1 bg-[#0b0e14] border-t border-white/10 flex flex-col gap-1">
           <div id="d2-overview-bar" class="relative h-6 w-full bg-[#101622] rounded-lg border border-white/25 overflow-hidden cursor-pointer select-none" title="แตะหรือลากเพื่อข้ามไปช่วงใดก็ได้ของเพลง Deck 2">
             <canvas id="d2-overview-canvas" class="w-full h-full block"></canvas>
           </div>
           <div id="d2-overview-pins" class="hidden" aria-hidden="true"></div>
         </div>
 
+        <!-- D2 Info Strip (moved outside waveform for unobstructed view) -->
+        <div id="d2-overlay-wrap" class="px-2.5 py-1 bg-[#0b1320] border-t border-white/10 flex items-center justify-between gap-2 min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0 flex-1">
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/25 border border-sky-400/50 text-sky-200 text-[10px] font-extrabold shrink-0">D2</span>
+            <span id="d2-on-air-badge" class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-elevated text-slate-400 border border-subtle shrink-0">STANDBY</span>
+            <span id="d2-song-title" class="text-xs font-extrabold text-white truncate min-w-0"></span>
+            <span id="d2-song-meta" class="hidden sm:inline text-[10px] font-bold text-slate-300 tabular-nums shrink-0">-</span>
+          </div>
+          <span class="text-[11px] font-extrabold tabular-nums text-sky-300 shrink-0">
+            <span id="d2-time-current">00:00</span><span class="text-slate-500 font-normal"> / </span><span id="d2-time-total" class="text-slate-400">00:00</span>
+          </span>
+        </div>
+
         <!-- Control Strip: Loop, Markers (left) | Speed, Gain, Add Mark, Zoom, Edit ☰ (right) -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[#0f1013] border-t border-white/10">
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 flex-1 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-2.5 py-1.5 bg-[#0f1013] border-t border-white/10 min-w-0">
+          <div class="flex items-center gap-1.5 overflow-x-auto py-1.5 px-1 -my-1 flex-1 min-w-0 w-full">
             <div class="flex items-center gap-1.5 shrink-0" id="d2-markers-bar"></div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="btn-d2-speed-pop" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-sky-400/50 text-xs font-bold tabular-nums text-sky-300 transition flex items-center gap-1" title="ปรับความเร็ว Deck 2">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span id="d2-speed-pop-lbl">120 BPM</span>
+          <div class="flex items-center justify-between sm:justify-end gap-1 w-full sm:w-auto min-w-0 shrink-0">
+            <button type="button" id="btn-d2-speed-pop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-sky-400/50 text-[11px] font-bold tabular-nums text-sky-300 transition flex items-center gap-1 whitespace-nowrap shrink-0" title="ปรับความเร็ว Deck 2">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span id="d2-speed-pop-lbl">120 BPM</span>
             </button>
-            <button type="button" id="btn-d2-gain-pop" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-xs font-bold tabular-nums text-emerald-300 transition" title="เปิด/ปิดตัวปรับความดัง Gain D2">
+            <button type="button" id="btn-d2-gain-pop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-[11px] font-bold tabular-nums text-emerald-300 transition whitespace-nowrap shrink-0" title="เปิด/ปิดตัวปรับความดัง Gain D2">
               🔊 <span id="d2-gain-pop-lbl">100%</span>
             </button>
-            <button type="button" id="btn-d2-toggle-loop" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-semibold transition" title="วนท่อน Deck 2">
+            <button type="button" id="btn-d2-toggle-loop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-semibold transition shrink-0" title="วนท่อน Deck 2">
               🔁
             </button>
-            <button type="button" id="btn-d2-add-marker" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-semibold transition">
+            <button type="button" id="btn-d2-add-marker" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-semibold transition whitespace-nowrap shrink-0">
               🔖 มาร์ก
             </button>
-            <button type="button" id="btn-data-t2-zoom" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-bold tabular-nums text-slate-200 transition" title="สลับระยะซูมกราฟ Deck 2">
+            <button type="button" id="btn-data-t2-zoom" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-bold tabular-nums text-slate-200 transition whitespace-nowrap shrink-0" title="สลับระยะซูมกราฟ Deck 2">
               8s
             </button>
-            <button type="button" id="btn-d2-edit-markers" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-bold transition" title="แก้ไขจุดมาร์ก Deck 2">
+            <button type="button" id="btn-d2-edit-markers" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-bold transition shrink-0" title="แก้ไขจุดมาร์ก Deck 2">
               ☰
             </button>
           </div>
@@ -644,17 +632,19 @@
             </div>
             <input type="range" id="d2-speed-slider" min="-20" max="20" step="1" value="0" class="w-full" aria-label="ปรับความเร็ว Deck 2" />
           </div>
-          <button type="button" id="btn-d2-speed-reset" class="px-2.5 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/30 text-[11px] font-bold text-slate-300 hover:text-white shrink-0 transition">
-            รีเซ็ต 0
-          </button>
+          <span class="text-[10px] font-semibold text-slate-400 text-right">แตะแถบ 2 ครั้งเพื่อรีเซ็ต 0</span>
+          <button type="button" id="btn-d2-speed-reset" class="hidden" aria-hidden="true">รีเซ็ต 0</button>
         </div>
 
         <!-- Collapsible Deck 2 Gain Slider (opened by 🔊 Gain D2 button near markers) -->
-        <div id="d2-gain-panel" class="hidden absolute bottom-11 right-3 z-40 w-[260px] sm:w-[280px] rounded-2xl bg-[#0e1a2b]/95 backdrop-blur-md border border-emerald-400/45 shadow-2xl px-3.5 py-3 flex items-center gap-2.5">
-          <span class="text-xs font-extrabold text-slate-300 shrink-0">Gain D2</span>
-          <input type="range" id="d2-gain-slider" min="0" max="200" step="1" value="100" class="flex-1 h-1.5" aria-label="ปรับความดัง Deck 2" />
-          <span id="d2-gain-lbl" class="text-xs font-extrabold tabular-nums text-sky-300 w-12 text-right shrink-0">100%</span>
-          <button type="button" id="btn-d2-gain-reset" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/30 text-[10px] font-bold text-slate-300 shrink-0">100%</button>
+        <div id="d2-gain-panel" class="hidden absolute bottom-11 right-3 z-40 w-[260px] sm:w-[280px] rounded-2xl bg-[#0e1a2b]/95 backdrop-blur-md border border-emerald-400/45 shadow-2xl px-3.5 py-2.5 flex flex-col gap-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-extrabold text-slate-300 shrink-0">Gain D2</span>
+            <input type="range" id="d2-gain-slider" min="0" max="200" step="1" value="100" class="flex-1 h-1.5" aria-label="ปรับความดัง Deck 2" />
+            <span id="d2-gain-lbl" class="text-xs font-extrabold tabular-nums text-sky-300 w-11 text-right shrink-0">100%</span>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-400 text-right">แตะแถบ 2 ครั้งเพื่อรีเซ็ต 100%</span>
+          <button type="button" id="btn-d2-gain-reset" class="hidden" aria-hidden="true">100%</button>
         </div>
       </div>
 
@@ -669,8 +659,8 @@
       </button>
 
       <!-- Data Playlist Modal / Bottom-Sheet Drawer -->
-      <div id="modal-data-playlist" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-surface border border-subtle rounded-t-2xl sm:rounded-2xl w-full max-w-3xl max-h-[82dvh] p-3 sm:p-4 flex flex-col gap-3 shadow-2xl overflow-y-auto">
+      <div id="modal-data-playlist" class="hidden fixed inset-0 z-50 modal-backdrop flex items-stretch sm:items-center justify-center p-0 sm:p-4">
+      <div class="relative bg-surface border border-subtle rounded-none sm:rounded-2xl w-full max-w-3xl h-[100dvh] sm:h-[88dvh] sm:max-h-[88dvh] px-3 sm:px-4 flex flex-col gap-2 shadow-2xl overflow-hidden" style="padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom));">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-subtle">
           <div class="flex items-center gap-2">
             <h3 class="text-xs sm:text-sm font-extrabold text-slate-100 uppercase tracking-wider">🎵 รายการเพลงดาต้า</h3>
@@ -728,55 +718,41 @@
         </div>
 
         <!-- Column Headers -->
-        <div class="grid items-center gap-2 px-3 py-1.5 text-[11px] font-bold text-slate-400 border-b border-subtle" style="grid-template-columns: 24px minmax(0, 1fr) 54px 52px 50px 64px;">
-          <span></span>
-          <span>ชื่อเพลง</span>
-          <span class="text-center">คีย์</span>
-          <span class="text-center">BPM</span>
-          <span class="text-right">เวลา</span>
-          <span class="text-center">เล่น/⤓</span>
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1 text-[11px] font-bold text-slate-400 border-b border-subtle shrink-0">
+          <span>ชื่อเพลง · คีย์ · BPM · เวลา</span>
+          <span class="shrink-0 pr-1">เล่น / ⤓</span>
         </div>
 
-        <div id="data-playlist" class="flex flex-col gap-1.5"></div>
+        <div id="data-playlist" class="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-2 pr-0.5" style="-webkit-overflow-scrolling: touch; touch-action: pan-y; padding-bottom: 84px;"></div>
+
+        <!-- Always-visible Floating Close Button -->
+        <button type="button" id="btn-float-close-data-playlist" class="absolute right-4 z-30 h-11 px-4 rounded-full bg-[#ff3b3b] hover:bg-[#ff5252] border border-red-200/70 text-white text-sm font-extrabold shadow-[0_8px_24px_rgba(0,0,0,0.55)] flex items-center gap-1.5 active:scale-95 transition" style="bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));" aria-label="ปิดรายการเพลง">
+          <span>✕</span><span>ปิด</span>
+        </button>
       </div>
       </div>
     </section>
 
     <!-- ==================== TAB 4: MULTITRACK / MEDLEY ==================== -->
-    <section id="view-multitrack" class="hidden flex-col gap-4">
-      <!-- Top MultiTrack Status Bar (Sticky Transport Always Visible) -->
-      <div class="sticky top-0 z-30 bg-[#0b1713]/95 backdrop-blur-md border border-emerald-400/30 rounded-2xl p-3 flex flex-col gap-2.5 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="mt-on-air-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-elevated text-slate-400 border border-subtle">
-              STANDBY
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 text-xs text-slate-400 flex-wrap">
-                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-bold">เมดเลย์ 2 แทร็ก</span>
-                <span id="mt-medley-meta">0 เพลง · 00:00</span>
-              </div>
-              <h2 id="mt-medley-title" class="text-base sm:text-lg font-extrabold truncate">เมดเลย์ 1</h2>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
-            <label class="px-3.5 h-10 rounded-xl bg-accent font-bold text-xs sm:text-sm cursor-pointer flex items-center gap-1.5 hover:opacity-95 transition">
-              <span>⊕ นำเข้าเพลง</span>
-              <input type="file" id="mt-file-input" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.aif,.aiff,.caf,.wma,.opus,.webm,.mp4,audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/aiff" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" multiple />
-            </label>
-          </div>
+    <section id="view-multitrack" class="hidden flex-col gap-2">
+      <!-- Compact MultiTrack Top Strip (Matches Data tab density; global header controls Play/Pause/Stop) -->
+      <div class="bg-[#0b1713] border border-emerald-400/25 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div id="mt-on-air-badge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-elevated text-slate-400 border border-subtle shrink-0">STANDBY</div>
+          <h2 id="mt-medley-title" class="text-xs sm:text-sm font-extrabold truncate text-slate-100">เมดเลย์ 1</h2>
+          <span id="mt-medley-meta" class="text-[10px] text-slate-400 truncate hidden xs:inline">0 เพลง · 00:00</span>
         </div>
-        <!-- Always-visible Top Transport for MultiTrack -->
-        <div class="grid grid-cols-3 gap-2 pt-1 border-t border-white/10">
-          <button id="btn-mt-stop" class="h-10 rounded-xl bg-[#ff3b3b] hover:bg-[#ff5252] border border-red-300/60 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transition shadow-[0_0_10px_rgba(255,59,59,0.35)]">
-            <span>■</span> <span>หยุด</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-mt-cross" type="button" title="เมื่อ Track 1 และ Track 2 ซ้อนกัน ให้ Track ที่เล่นอยู่ก่อนค่อยๆ Fade out" class="h-8 px-2.5 rounded-lg bg-elevated border border-subtle hover:border-cyan-400/60 font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition">
+            <span>✕</span><span>Cross</span>
           </button>
-          <button id="btn-mt-play" class="h-10 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transition shadow-lg">
-            <span id="mt-play-icon">▶</span> <span id="mt-play-label">เล่นเมดเลย์</span>
-          </button>
-          <button id="btn-mt-cross" type="button" title="เมื่อ Track 1 และ Track 2 ซ้อนกัน ให้ Track ที่เล่นอยู่ก่อนค่อยๆ Fade out" class="h-10 rounded-xl bg-elevated border border-subtle hover:border-cyan-400/60 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transition">
-            <span>✕</span> <span>Cross</span>
-          </button>
+          <label class="px-2.5 h-8 rounded-lg bg-accent font-extrabold text-[11px] cursor-pointer flex items-center gap-1 hover:opacity-95 transition whitespace-nowrap">
+            <span>⊕</span><span>นำเข้า</span>
+            <input type="file" id="mt-file-input" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.aif,.aiff,.caf,.wma,.opus,.webm,.mp4,audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/aiff" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" multiple />
+          </label>
+          <!-- Hidden stubs kept for global top nav Play/Stop delegation -->
+          <button id="btn-mt-stop" type="button" class="hidden" aria-hidden="true" tabindex="-1"></button>
+          <button id="btn-mt-play" type="button" class="hidden" aria-hidden="true" tabindex="-1"><span id="mt-play-icon">▶</span><span id="mt-play-label">เล่นเมดเลย์</span></button>
           <button id="btn-mt-fade" type="button" class="hidden" aria-hidden="true" tabindex="-1"></button>
         </div>
       </div>
@@ -795,18 +771,18 @@
         <!-- Overview Seekbar with Glowing Marker Balloons -->
         <div class="px-3 pt-1.5 pb-2 bg-[#071310] border-b border-emerald-400/20 flex flex-col gap-1">
           <div id="mt-overview-pins" class="hidden" aria-hidden="true"></div>
-          <div id="mt-overview-bar" class="relative h-11 w-full bg-[#091815] rounded-lg border border-emerald-400/25 overflow-hidden cursor-pointer select-none" title="แตะชื่อเพลงเพื่อรอเล่น หรือแตะ/ลากเพื่อข้ามเวลา">
+          <div id="mt-overview-bar" class="relative h-6 w-full bg-[#091815] rounded-lg border border-emerald-400/25 overflow-hidden cursor-pointer select-none" title="แตะชื่อเพลงเพื่อรอเล่น หรือแตะ/ลากเพื่อข้ามเวลา">
             <canvas id="mt-overview-canvas" class="w-full h-full block"></canvas>
           </div>
         </div>
 
         <!-- Dual-Track Zoomed Waveform Canvas -->
-        <div class="relative h-60 sm:h-72 w-full bg-[#06110e] overflow-hidden cursor-ew-resize select-none" id="mt-waveform-wrapper" style="touch-action:none">
+        <div class="relative h-40 sm:h-48 w-full bg-[#06110e] overflow-hidden cursor-ew-resize select-none" id="mt-waveform-wrapper" style="touch-action:none">
           <canvas id="mt-waveform-canvas" class="w-full h-full block"></canvas>
         </div>
 
         <!-- MultiTrack Marker, Speed Popover, Gain Popover, Zoom & Edit Markers Strip -->
-        <div class="relative flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#0f1013] border-t border-white/10">
+        <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-2.5 py-2 bg-[#0f1013] border-t border-white/10 min-w-0">
           <!-- Floating Medley Speed Popover -->
           <div id="mt-speed-panel" class="hidden absolute bottom-12 right-3 z-40 w-[290px] sm:w-[320px] rounded-2xl bg-[#0b1713]/95 backdrop-blur-md border border-emerald-400/50 shadow-2xl px-3.5 py-3 flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
@@ -831,28 +807,47 @@
             <span id="mt-gain-lbl" class="text-xs font-extrabold tabular-nums text-emerald-300 w-12 text-right shrink-0">100%</span>
             <button type="button" id="btn-mt-gain-reset" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/30 text-[10px] font-bold text-slate-300 shrink-0">100%</button>
           </div>
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 flex-1 min-w-0" id="mt-markers-bar"></div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="btn-mt-speed-pop" class="px-2.5 py-1.5 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-xs font-bold tabular-nums text-emerald-300 transition flex items-center gap-1" title="ปรับความเร็วเมดเลย์">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span id="mt-speed-pop-lbl">+0 BPM</span>
+          <div class="flex items-center gap-2 overflow-x-auto py-2 px-2 flex-1 min-w-0 w-full rounded-xl bg-[#0b0e12]/70 border border-white/5" id="mt-markers-bar"></div>
+          <div class="flex items-center justify-between sm:justify-end gap-1 w-full sm:w-auto min-w-0 shrink-0">
+            <button type="button" id="btn-mt-speed-pop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-[11px] font-bold tabular-nums text-emerald-300 transition flex items-center gap-1 whitespace-nowrap shrink-0" title="ปรับความเร็วเมดเลย์">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span id="mt-speed-pop-lbl">+0 BPM</span>
             </button>
-            <button type="button" id="btn-mt-gain-pop" class="px-2.5 py-1.5 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-xs font-bold tabular-nums text-emerald-300 transition" title="ปรับความดังเมดเลย์">
+            <button type="button" id="btn-mt-gain-pop" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-emerald-400/50 text-[11px] font-bold tabular-nums text-emerald-300 transition whitespace-nowrap shrink-0" title="ปรับความดังเมดเลย์">
               🔊 <span id="mt-gain-pop-lbl">100%</span>
             </button>
-            <button type="button" id="btn-mt-add-marker" class="px-2.5 py-1.5 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-semibold transition" title="เพิ่มมาร์กในเมดเลย์">
+            <button type="button" id="btn-mt-add-marker" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-semibold transition whitespace-nowrap shrink-0" title="เพิ่มมาร์กในเมดเลย์">
               🔖 มาร์ก
             </button>
-            <button type="button" id="btn-mt-zoom" class="px-2.5 py-1.5 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-bold tabular-nums text-slate-200 transition" title="สลับระยะซูมกราฟ">
+            <button type="button" id="btn-mt-zoom" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-bold tabular-nums text-slate-200 transition whitespace-nowrap shrink-0" title="สลับระยะซูมกราฟ">
               8s
             </button>
-            <button type="button" id="btn-mt-edit-markers" class="px-2.5 py-1.5 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-xs font-bold transition" title="แก้ไขจุดมาร์กในเมดเลย์">
+            <button type="button" id="btn-mt-edit-markers" class="px-2 py-1 rounded-lg bg-elevated border border-subtle hover:border-white/25 text-[11px] font-bold transition shrink-0" title="แก้ไขจุดมาร์กในเมดเลย์">
               ☰
             </button>
           </div>
         </div>
 
         <!-- Per-Track Song Picker, Reset & Alignment Controls (visible when + ชุด 2 is active) -->
-        <div id="track2-align-bar" class="flex flex-col gap-2 px-3 py-2.5 bg-[#0c1218] border-t border-emerald-400/25 text-xs">
+      </div>
+
+      <!-- Compact MultiTrack Playlist / Medley Button (Matches Data tab!) -->
+      <button type="button" id="btn-open-mt-playlist" class="w-full h-11 rounded-2xl bg-[#0b1713] border border-emerald-400/30 hover:border-emerald-300/60 px-4 flex items-center justify-between active:scale-[0.99] transition shadow">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🎵</span>
+          <span class="text-sm font-extrabold text-slate-100">รายการเพลง</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-300">เมดเลย์</span>
+        </div>
+        <span class="text-xs font-bold text-slate-400">เปิดดู ▴</span>
+      </button>
+
+      <!-- MultiTrack Playlist / Medley Bottom-Sheet Modal -->
+      <div id="modal-mt-playlist" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-[#0c1218] border border-emerald-400/35 rounded-t-2xl sm:rounded-2xl w-full max-w-3xl max-h-[82dvh] flex flex-col shadow-2xl overflow-y-auto">
+          <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-emerald-400/20">
+            <h3 class="text-xs sm:text-sm font-extrabold text-emerald-200 uppercase tracking-wider">🎵 รายการเพลง & จัดวางเมดเลย์</h3>
+            <button type="button" id="btn-close-mt-playlist" class="px-2.5 py-1 rounded-lg bg-elevated border border-white/15 text-xs font-bold text-slate-300 hover:text-white" aria-label="ปิดรายการเพลงเมดเลย์">✕ ปิด</button>
+          </div>
+          <div id="track2-align-bar" class="flex flex-col gap-2 px-3 py-2.5 bg-[#0c1218] text-xs">
           <!-- Independent Medley Manager row -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-500/5 border border-amber-400/25 rounded-xl px-2.5 py-1.5">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
@@ -888,11 +883,28 @@
             </div>
           </div>
           <div id="track-clips-strip" class="flex flex-col gap-1.5 pt-1 border-t border-white/10"></div>
+          </div>
         </div>
       </div>
 
     </section>
   </main>
+
+  <!-- Fixed Bottom Transport Dock (Play / Pause / Stop locked to bottom edge) -->
+  <div id="bottom-transport-dock" class="fixed bottom-0 left-0 right-0 z-40 bg-[#0b0d12]/95 backdrop-blur-md border-t border-white/15 shadow-[0_-6px_24px_rgba(0,0,0,0.55)]" style="padding-bottom: max(8px, env(safe-area-inset-bottom));">
+    <div class="max-w-7xl mx-auto px-3 pt-2 grid items-center gap-2" style="grid-template-columns: 1fr 1.65fr 1fr;">
+      <button type="button" id="btn-nav-pause" title="พักการเล่น (จำตำแหน่งเดิม)" class="h-11 rounded-xl bg-[#00d4ff] hover:bg-[#38e0ff] text-[#041824] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition shadow whitespace-nowrap">
+        <span>❚❚</span><span>พัก</span>
+      </button>
+      <button type="button" id="btn-nav-play" title="เล่นหน้าปัจจุบัน" class="h-14 rounded-2xl bg-accent hover:brightness-110 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2 active:scale-95 transition shadow-xl ring-1 ring-white/20 whitespace-nowrap">
+        <span id="nav-play-icon">▶</span><span id="nav-play-label">เล่น</span>
+      </button>
+      <button type="button" id="btn-nav-stop" title="หยุดหน้าปัจจุบัน" class="h-11 rounded-xl bg-[#ff3b3b] hover:bg-[#ff5252] border border-red-300/70 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 active:scale-95 transition shadow whitespace-nowrap">
+        <span>■</span><span>หยุด</span>
+      </button>
+    </div>
+  </div>
+
 
   <!-- ==================== MODALS ==================== -->
 
@@ -1304,6 +1316,31 @@
             <span id="out-vol-r-val" class="text-[11px] font-bold tabular-nums text-amber-300 w-14 text-right shrink-0">0.0 dB</span>
           </div>
         </div>
+        <!-- Startup Tab Selector -->
+        <div class="bg-[#0e1218] border border-subtle rounded-xl p-3.5 flex flex-col gap-2">
+          <div class="text-xs font-bold text-slate-300">หน้าแรกเมื่อเปิดแอปทุกครั้ง</div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="startup-tab-group">
+            <button type="button" data-startup-tab="last" class="startup-tab-btn py-1.5 px-2 rounded-lg border border-subtle bg-elevated text-[11px] font-bold hover:border-white/40 transition">ล่าสุด</button>
+            <button type="button" data-startup-tab="metronome" class="startup-tab-btn py-1.5 px-2 rounded-lg border border-subtle bg-elevated text-[11px] font-bold hover:border-white/40 transition">♩ นอม</button>
+            <button type="button" data-startup-tab="loop" class="startup-tab-btn py-1.5 px-2 rounded-lg border border-subtle bg-elevated text-[11px] font-bold hover:border-white/40 transition">▦ Loop</button>
+            <button type="button" data-startup-tab="data" class="startup-tab-btn py-1.5 px-2 rounded-lg border border-subtle bg-elevated text-[11px] font-bold hover:border-white/40 transition">🎵 ดาต้า</button>
+            <button type="button" data-startup-tab="multitrack" class="startup-tab-btn py-1.5 px-2 rounded-lg border border-subtle bg-elevated text-[11px] font-bold hover:border-white/40 transition">▤ Multi</button>
+          </div>
+        </div>
+
+        <!-- Metronome Cards Controls moved from Metronome tab -->
+        <div class="bg-[#0e1218] border border-subtle rounded-xl p-3.5 flex flex-col gap-2">
+          <div class="text-xs font-bold text-slate-300">จัดการการ์ดเมโทรนอม</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-metro-edit-toggle" type="button" class="py-2 px-3 rounded-xl bg-elevated border border-subtle hover:border-white/25 text-xs font-bold transition">
+              ✎ แก้ไขการ์ด
+            </button>
+            <button id="btn-metro-add-card" type="button" class="py-2 px-3 rounded-xl bg-accent-soft hover:opacity-90 text-xs font-bold transition">
+              ＋ เพิ่มการ์ด
+            </button>
+          </div>
+        </div>
+
         <!-- Theme Picker -->
         <div>
           <div class="text-xs font-bold text-slate-300 mb-2">ธีมสีเวที</div>
@@ -1474,6 +1511,7 @@
       dataNextAutoEnabled: false,
       mtCrossfadeEnabled: false,
       defaultKey: 'Eb',
+      startupTab: 'last',
       dataNextOffsetMap: {}, // key: `${curSongId}__${nextSongId}` -> offsetSec relative to T1 end (negative=overlap, positive=gap)
       clockMode: 'clock', // 'clock' | 'show'
       showStartMs: 0,
@@ -3027,7 +3065,7 @@
         filtered.forEach(({ s, idx }) => {
           const isActive = idx === state.activeDataIdx;
           const wrapper = document.createElement('div');
-          wrapper.className = 'swipe-wrapper';
+          wrapper.className = 'swipe-wrapper shrink-0';
           wrapper.dataset.songIdx = String(idx);
           wrapper.draggable = true;
 
@@ -3047,42 +3085,39 @@
           const fg = document.createElement('div');
           const isPlayedRow = (typeof playedDataSongIds !== 'undefined' && playedDataSongIds.has(s.id));
           fg.setAttribute('data-song-id', s.id);
-          fg.className = `swipe-foreground w-full grid items-center gap-2 px-3 py-2.5 rounded-xl border text-left cursor-pointer transition ${
+          fg.className = `swipe-foreground w-full flex items-center gap-2 px-2.5 py-2.5 rounded-xl border text-left cursor-pointer transition ${
             isActive
-              ? 'bg-[#172118] border-emerald-400/35'
+              ? 'bg-[#172118] border-emerald-400/45 shadow-[0_0_0_1px_rgba(52,211,153,0.2)]'
               : isPlayedRow
                 ? 'bg-[#12161f] border-emerald-400/20 hover:border-white/25'
                 : 'bg-elevated border-subtle hover:border-white/20'
           }`;
-          fg.style.gridTemplateColumns = '24px minmax(0, 1fr) 54px 52px 50px 64px';
           const folderTag = s.folder ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300 shrink-0">${s.folder}</span>` : '';
           const songKeyDisplay = (s.key && String(s.key).trim()) ? String(s.key).trim() : '-';
           const songBpmVal = Number(s.bpm);
           const songBpmDisplay = (Number.isFinite(songBpmVal) && songBpmVal > 0) ? String(songBpmVal) : '-';
+          const deltaBadge = s.tempoDeltaBpm ? `<span class="ml-0.5 text-[9px] font-extrabold ${s.tempoDeltaBpm < 0 ? 'text-red-400' : 'text-emerald-400'}">${s.tempoDeltaBpm > 0 ? '+' : ''}${s.tempoDeltaBpm}</span>` : '';
 
           fg.innerHTML = `
-            <div class="drag-handle flex items-center justify-center text-slate-500 hover:text-white cursor-grab active:cursor-grabbing text-base leading-none py-1 select-none" title="ลากเพื่อสลับตำแหน่ง">⠿</div>
-            <div class="min-w-0 flex items-center gap-1.5">
-              ${renderGenderBadge(s.gender || 'none')}
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="text-sm font-bold truncate ${isActive ? 'text-accent' : (isPlayedRow ? 'text-slate-400' : 'text-white')}">${s.title}</span>
-                  ${isPlayedRow ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[9px] font-bold shrink-0 leading-none">✓ เล่นแล้ว</span>' : ''}
-                  ${folderTag}
-                </div>
-                <div class="text-[10px] text-slate-400 truncate">${s.isDemo ? 'Built-in Demo' : 'ไฟล์นำเข้า'}</div>
+            <div class="drag-handle flex items-center justify-center text-slate-500 hover:text-white cursor-grab active:cursor-grabbing text-base leading-none w-5 py-1 select-none shrink-0" title="ลากเพื่อสลับตำแหน่ง">⠿</div>
+            <div class="min-w-0 flex-1 flex flex-col gap-1">
+              <div class="text-[14px] sm:text-[15px] font-extrabold leading-snug break-words ${isActive ? 'text-accent' : (isPlayedRow ? 'text-slate-300' : 'text-white')}" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${s.title}</div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px] leading-none">
+                ${renderGenderBadge(s.gender || 'none')}
+                <span class="px-1.5 py-0.5 rounded bg-surface/80 border border-subtle text-sky-300 font-extrabold">คีย์ ${songKeyDisplay}</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface/80 border border-subtle text-white font-bold tabular-nums">${songBpmDisplay} BPM${deltaBadge}</span>
+                <span class="text-slate-300 font-bold tabular-nums">${formatMMSS(s.duration)}</span>
+                ${isPlayedRow ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[9px] font-bold shrink-0">✓ เล่นแล้ว</span>' : ''}
+                ${folderTag}
               </div>
             </div>
-            <span class="text-center text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-surface/70 border border-subtle text-sky-300 leading-tight truncate">${songKeyDisplay}</span>
-            <span class="text-center text-xs font-extrabold tabular-nums text-white leading-tight">${songBpmDisplay}${s.tempoDeltaBpm ? `<span class="block text-[9px] ${s.tempoDeltaBpm < 0 ? 'text-red-400' : 'text-emerald-400'}">${s.tempoDeltaBpm > 0 ? '+' : ''}${s.tempoDeltaBpm}</span>` : ''}</span>
-            <span class="text-xs font-bold tabular-nums text-slate-300 text-right">${formatMMSS(s.duration)}</span>
-            <div class="flex items-center justify-end gap-1 shrink-0">
-              <button type="button" data-row-play="${idx}" class="w-7 h-7 rounded-lg border flex items-center justify-center text-[11px] font-bold transition ${
+            <div class="flex items-center justify-end gap-1.5 shrink-0">
+              <button type="button" data-row-play="${idx}" class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs font-bold transition ${
                 isActive && isDataPlaying && !track2CompareEnabled
                   ? 'bg-yellow-400 border-yellow-300 text-slate-950'
                   : 'bg-surface hover:bg-yellow-400/20 border-white/15 hover:border-yellow-400/50 text-yellow-300'
               }" title="${isActive && isDataPlaying && !track2CompareEnabled ? 'พักเพลง' : 'เล่นเพลงนี้ทันที'}">${isActive && isDataPlaying && !track2CompareEnabled ? '❚❚' : '▶'}</button>
-              <button type="button" data-row-send-deck="${idx}" class="w-7 h-7 rounded-lg border flex items-center justify-center text-[10px] font-extrabold transition bg-surface hover:bg-sky-500/25 border-white/15 hover:border-sky-400/60 text-sky-300" title="ส่งเข้า Deck ที่ยังไม่ได้เล่น"><span class="text-sm leading-none">⤓</span></button>
+              <button type="button" data-row-send-deck="${idx}" class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs font-extrabold transition bg-surface hover:bg-sky-500/25 border-white/15 hover:border-sky-400/60 text-sky-300" title="ส่งเข้า Deck ที่ยังไม่ได้เล่น"><span class="text-sm leading-none">⤓</span></button>
             </div>
           `;
 
@@ -5727,13 +5762,13 @@
       if (!btn) return;
       const on = !!state.mtCrossfadeEnabled;
       if (on) {
-        btn.className = 'h-10 rounded-xl border font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transition';
+        btn.className = 'h-8 px-2.5 rounded-lg border font-extrabold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition';
         btn.style.backgroundColor = 'rgba(34, 211, 238, 0.22)';
         btn.style.borderColor = '#22d3ee';
         btn.style.color = '#67e8f9';
-        btn.style.boxShadow = '0 0 12px rgba(34, 211, 238, 0.45)';
+        btn.style.boxShadow = '0 0 10px rgba(34, 211, 238, 0.45)';
       } else {
-        btn.className = 'h-10 rounded-xl bg-elevated border border-subtle hover:border-cyan-400/60 text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transition';
+        btn.className = 'h-8 px-2.5 rounded-lg bg-elevated border border-subtle hover:border-cyan-400/60 text-slate-200 font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition';
         btn.style.backgroundColor = '';
         btn.style.borderColor = '';
         btn.style.color = '';
@@ -5907,10 +5942,11 @@
         const baseTxt = m.clipText || (isT2 ? '#bae6fd' : '#e2e8f0');
         const baseBdr = m.clipBorder || baseCol;
         if (active) {
-          b.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap shrink-0 transition';
+          b.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap shrink-0 transition';
           b.style.backgroundColor = baseCol;
+          b.style.border = '2px solid #ffffff';
           b.style.color = '#05080d';
-          b.style.boxShadow = `0 0 0 1px ${baseCol}, 0 0 12px ${baseCol}`;
+          b.style.boxShadow = `0 0 6px ${baseCol}`;
         } else {
           b.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition';
           b.style.backgroundColor = baseBg;
@@ -8078,6 +8114,40 @@
     });
 
 
+
+    // Double-tap / double-click reset helper for Data Deck 1 & 2 Speed/Gain sliders
+    function attachSliderDoubleTapReset(sliderId, triggerBtnId, msg) {
+      const sl = document.getElementById(sliderId);
+      if (!sl) return;
+      const fireReset = () => {
+        const btn = document.getElementById(triggerBtnId);
+        if (btn) btn.click();
+        if (typeof toast === 'function' && msg) toast(msg, 'info');
+      };
+      sl.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        fireReset();
+      });
+      let lastTapMs = 0, tapX = 0, tapY = 0;
+      sl.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+        const now = Date.now();
+        const dist = Math.hypot(e.clientX - tapX, e.clientY - tapY);
+        if (now - lastTapMs < 330 && dist < 28) {
+          lastTapMs = 0;
+          fireReset();
+        } else {
+          lastTapMs = now;
+          tapX = e.clientX;
+          tapY = e.clientY;
+        }
+      });
+    }
+    attachSliderDoubleTapReset('data-speed-slider', 'btn-data-speed-reset', 'รีเซ็ตความเร็ว D1 เป็น 0');
+    attachSliderDoubleTapReset('d1-gain-slider', 'btn-d1-gain-reset', 'รีเซ็ตความดัง D1 เป็น 100%');
+    attachSliderDoubleTapReset('d2-speed-slider', 'btn-d2-speed-reset', 'รีเซ็ตความเร็ว D2 เป็น 0');
+    attachSliderDoubleTapReset('d2-gain-slider', 'btn-d2-gain-reset', 'รีเซ็ตความดัง D2 เป็น 100%');
+
     let _deckLoadPopupTimer = null;
     function showDeckLoadPopup(deckNum, title) {
       const pop = document.getElementById('deck-load-popup');
@@ -8355,6 +8425,7 @@
       const openBtn = document.getElementById('btn-open-data-playlist');
       const closeM = document.getElementById('btn-close-data-playlist');
       const closeD = document.getElementById('btn-close-data-playlist-desk');
+      const closeF = document.getElementById('btn-float-close-data-playlist');
       const updateCount = () => {
         const cEl = document.getElementById('data-playlist-count');
         if (cEl && typeof state !== 'undefined' && Array.isArray(state.dataSongs)) {
@@ -8374,6 +8445,7 @@
       openBtn?.addEventListener('click', openPl);
       closeM?.addEventListener('click', closePl);
       closeD?.addEventListener('click', closePl);
+      closeF?.addEventListener('click', closePl);
       modal?.addEventListener('click', (e) => {
         if (e.target === modal) closePl();
       });
@@ -8381,6 +8453,55 @@
         if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closePl();
       });
       setTimeout(updateCount, 300);
+
+      const mtModal = document.getElementById('modal-mt-playlist');
+      const mtOpen = document.getElementById('btn-open-mt-playlist');
+      const mtClose = document.getElementById('btn-close-mt-playlist');
+      const closeMt = () => mtModal?.classList.add('hidden');
+      mtOpen?.addEventListener('click', () => mtModal?.classList.remove('hidden'));
+      mtClose?.addEventListener('click', closeMt);
+      mtModal?.addEventListener('click', (e) => { if (e.target === mtModal) closeMt(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mtModal && !mtModal.classList.contains('hidden')) closeMt();
+      });
+    })();
+  </script>
+  <script>
+    (function wireStartupTabSettings() {
+      const syncBtns = () => {
+        const cur = (typeof state !== 'undefined' && state.startupTab) ? state.startupTab : 'last';
+        document.querySelectorAll('.startup-tab-btn').forEach(btn => {
+          const active = btn.dataset.startupTab === cur;
+          if (active) {
+            btn.className = 'startup-tab-btn py-1.5 px-2 rounded-lg border text-[11px] font-extrabold transition bg-accent text-slate-950 border-transparent';
+          } else {
+            btn.className = 'startup-tab-btn py-1.5 px-2 rounded-lg border border-subtle bg-elevated text-slate-200 text-[11px] font-bold hover:border-white/40 transition';
+          }
+        });
+      };
+      document.querySelectorAll('.startup-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (typeof state === 'undefined') return;
+          state.startupTab = btn.dataset.startupTab || 'last';
+          if (typeof saveState === 'function') saveState();
+          syncBtns();
+        });
+      });
+      // Close Settings automatically when toggling Edit/Add Metronome cards so user sees cards immediately
+      document.getElementById('btn-metro-edit-toggle')?.addEventListener('click', () => {
+        try { closeModal('modal-settings'); switchTab('metronome'); } catch (e) {}
+      });
+      document.getElementById('btn-metro-add-card')?.addEventListener('click', () => {
+        try { closeModal('modal-settings'); } catch (e) {}
+      });
+      setTimeout(() => {
+        syncBtns();
+        try {
+          if (typeof state !== 'undefined' && state.startupTab && state.startupTab !== 'last' && typeof switchTab === 'function') {
+            switchTab(state.startupTab);
+          }
+        } catch (e) {}
+      }, 60);
     })();
   </script>
 </body>
