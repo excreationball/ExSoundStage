@@ -722,7 +722,7 @@
             <label class="px-4 h-10 rounded-xl bg-accent font-extrabold text-xs sm:text-sm cursor-pointer flex items-center gap-1.5 hover:opacity-95 active:scale-[0.98] transition shadow-lg shrink-0">
               <span class="text-base leading-none">⊕</span>
               <span>เพิ่มดาต้า</span>
-              <input type="file" id="data-file-input" accept="audio/*" class="hidden" multiple />
+              <input type="file" id="data-file-input" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.aif,.aiff,.caf,.wma,.opus,.webm,.mp4,audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/aiff" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" multiple />
             </label>
           </div>
         </div>
@@ -799,7 +799,7 @@
           <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
             <label class="px-3.5 h-10 rounded-xl bg-accent font-bold text-xs sm:text-sm cursor-pointer flex items-center gap-1.5 hover:opacity-95 transition">
               <span>⊕ นำเข้าเพลง</span>
-              <input type="file" id="mt-file-input" accept="audio/*" class="hidden" multiple />
+              <input type="file" id="mt-file-input" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.aif,.aiff,.caf,.wma,.opus,.webm,.mp4,audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/aiff" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" multiple />
             </label>
           </div>
         </div>
@@ -1169,7 +1169,7 @@
             <span id="tr-sample-label" class="flex-1 text-xs bg-elevated border border-subtle rounded-xl px-3 py-2 truncate text-slate-300">เสียงในตัว</span>
             <label class="px-3 py-2 rounded-xl bg-accent-soft text-xs font-bold cursor-pointer whitespace-nowrap">
               📂 นำเข้า
-              <input type="file" id="tr-sample-input" accept="audio/*" class="hidden" />
+              <input type="file" id="tr-sample-input" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.aif,.aiff,.caf,.wma,.opus,.webm,.mp4,audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/aiff" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
             </label>
           </div>
         </div>
@@ -1463,7 +1463,7 @@
         <button type="button" id="btn-import-new-for-track" class="w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 text-xs font-extrabold transition">
           📂 นำเข้าไฟล์เสียงใหม่จากเครื่อง (.mp3 / .wav)
         </button>
-        <input type="file" id="input-import-for-track" accept="audio/*" class="hidden" />
+        <input type="file" id="input-import-for-track" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.aif,.aiff,.caf,.wma,.opus,.webm,.mp4,audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/aiff" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
       </div>
     </div>
   </div>
@@ -4818,7 +4818,7 @@
       if (!file) return;
       try {
         const arr = await file.arrayBuffer();
-        const buf = await ensureAudio().decodeAudioData(arr);
+        const buf = await ensureAudio().decodeAudioData(arr.slice(0));
         pendingSampleBuffer = buf;
         pendingSampleName = file.name;
         document.getElementById('tr-sample-label').textContent = file.name;
@@ -5725,14 +5725,11 @@
       drawWaveform('mt');
     });
 
-    document.getElementById('mt-file-input')?.addEventListener('change', e => {
-      const origInput = document.getElementById('data-file-input');
-      if (origInput && e.target.files?.length) {
-        const dt = new DataTransfer();
-        for (const f of e.target.files) dt.items.add(f);
-        origInput.files = dt.files;
-        origInput.dispatchEvent(new Event('change'));
-        e.target.value = '';
+    document.getElementById('mt-file-input')?.addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (files.length && typeof window.importAudioFilesToData === 'function') {
+        await window.importAudioFilesToData(files);
       }
     });
 
@@ -6011,8 +6008,78 @@
       document.getElementById('btn-data-zoom').textContent = waveformZoomSec === 0 ? 'ทั้งหมด' : `${waveformZoomSec}s`;
       drawWaveform();
     });
+    window.importAudioFilesToData = async function(files) {
+      const list = Array.from(files || []);
+      for (const file of list) {
+        try {
+          const objUrl = URL.createObjectURL(file);
+          let buf = null;
+          let durSec = 0;
+          try {
+            const arr = await file.arrayBuffer();
+            const ctx = ensureAudio();
+            buf = await ctx.decodeAudioData(arr.slice(0));
+            durSec = buf ? (buf.duration || 0) : 0;
+          } catch (decodeErr) {
+            // Fallback for large/VBR/M4A files on iOS Safari where decodeAudioData hits memory limit
+            durSec = await new Promise(resolve => {
+              const probe = new Audio(objUrl);
+              probe.preload = 'metadata';
+              const timer = setTimeout(() => resolve(180), 3500);
+              probe.onloadedmetadata = () => { clearTimeout(timer); resolve(isFinite(probe.duration) && probe.duration > 0 ? probe.duration : 180); };
+              probe.onerror = () => { clearTimeout(timer); resolve(180); };
+            });
+          }
+          const id = 'df' + Date.now() + Math.floor(Math.random()*999);
+          if (buf) dataAudioBuffers[id] = buf;
+          dataAudioUrls[id] = objUrl;
+          const cleanTitle = file.name.replace(/\.[^.]+$/, '');
+          const bpmM = cleanTitle.match(/\b([5-9]\d|1\d\d|2[0-3]\d)\s*(?:bpm)?\b/i);
+          const parsedBpm = bpmM ? Number(bpmM[1]) : null;
+          const keyM = cleanTitle.match(/(?:^|[\s\-_\(])([A-G][#b]?m?)(?:$|[\s\-_\)])/);
+          const parsedKey = keyM ? keyM[1] : '-';
+          const peaks = [];
+          if (buf) {
+            const ch = buf.getChannelData(0);
+            const buckets = 160;
+            const step = Math.max(1, Math.floor(ch.length / buckets));
+            for (let i = 0; i < buckets; i++) {
+              let mx = 0;
+              for (let j = 0; j < step; j++) {
+                const v = Math.abs(ch[i * step + j] || 0);
+                if (v > mx) mx = v;
+              }
+              peaks.push(Math.min(1, mx));
+            }
+          } else {
+            for (let i = 0; i < 160; i++) peaks.push(0.25 + 0.55 * Math.abs(Math.sin(i * 0.35)));
+          }
+          state.dataSongs.push({
+            id,
+            title: cleanTitle,
+            bpm: parsedBpm,
+            key: parsedKey,
+            duration: durSec || 180,
+            vol: 0.9,
+            clickSide: 'L',
+            folder: (state.activeFolder && state.activeFolder !== 'ทั้งหมด') ? state.activeFolder : 'ทั่วไป',
+            markers: [{ label: 'Intro', time: 0 }],
+            peaks
+          });
+          saveState();
+          renderDataView();
+          try { renderMtOverviewPins(); renderMtMarkersBar(); } catch (err) {}
+          toast(`นำเข้า "${cleanTitle}" แล้ว`, 'success');
+        } catch (err) {
+          toast(`ไม่สามารถนำเข้า "${file.name}"`, 'error');
+        }
+      }
+    };
     document.getElementById('data-file-input').addEventListener('change', async e => {
       const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      await window.importAudioFilesToData(files);
+      return;
       for (const file of files) {
         try {
           const arr = await file.arrayBuffer();

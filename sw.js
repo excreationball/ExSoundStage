@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exsoundstage-v2';
+const CACHE_NAME = 'exsoundstage-v3';
 const ASSETS = [
   './',
   './index.html',
